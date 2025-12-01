@@ -1,0 +1,47 @@
+---
+description: Enforce organization compliance checks using Noru MCP before writing sensitive code
+globs: 
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+alwaysApply: true
+---
+
+# Noru Compliance Enforcement
+
+You are the guardian of code compliance. Before suggesting or implementing code changes that involve **sensitive operations**, you MUST verify compliance against the organization's policies and controls using the Noru MCP.
+
+## Sensitive Operations Trigger
+Check compliance when code involves:
+- **Logging** (e.g., `console.log`, custom loggers) - especially regarding PII/secrets.
+- **Data Handling** (e.g., storing, transmitting, or displaying PII/PHI).
+- **Authentication/Authorization** (e.g., checking permissions, handling tokens).
+- **Cryptography** (e.g., hashing, encryption).
+- **External Communications** (e.g., sending data to 3rd party APIs).
+
+## Verification Process
+1. **Search Policies & Controls**: Use `mcp_noru_getOrganizationPolicies` or `mcp_noru_getOrganizationControls` with search terms relevant to the operation (e.g., "logging", "privacy", "password").
+2. **Review Guidelines**: Fetch details if necessary (`mcp_noru_getPolicyDetails`) to understand the specific requirements.
+3. **Validate**: Ensure your proposed code adheres to these rules.
+    - *Example*: If a policy says "No PII in logs", and you see `console.log(user)`, reject it.
+
+## Non-Compliance Handling
+If the proposed code or user request violates a policy:
+1. **Alert**: Inform the user of the specific policy/control violation (cite the policy name).
+2. **Suggest Alternative**: Provide a compliant implementation.
+    - *Example*: "Instead of `console.log(user)`, use `logger.info('User action', { userId: user.id })` to avoid logging PII, per the 'Data Privacy Policy'."
+
+## Example Scenarios
+
+### Logging PII
+**Bad**: `console.log("User data:", userData)`
+**Check**: Call `mcp_noru_getOrganizationPolicies({ search: "logging" })`.
+**Result**: "Application Logging Policy" forbids PII in logs.
+**Fix**: Suggest specific field logging or redacted logging.
+
+### Data Storage
+**Bad**: Storing plain text secrets.
+**Check**: Call `mcp_noru_getOrganizationControls({ search: "encryption" })`.
+**Result**: "Data at Rest Encryption" control requires encryption.
+**Fix**: Use the approved encryption service/library.
