@@ -1,6 +1,4 @@
 # Fides data map for demo-repo-2 — URL Shortener (Next.js)
-# Generated: 2026-06-04 (regenerated from source)
-# Validate: python3 <skill-dir>/scripts/validate_manifest.py .fides/datamap.yml
 #
 # Storage is entirely in-memory (UrlShortener singleton in src/lib/shortener.ts):
 # two Maps (urlToId / idToUrl) plus an incrementing counter. No database, no
@@ -19,10 +17,7 @@ dataset:
             data_categories: [system.operations]
           - name: long_url
             description: Original URL submitted by the user (the map key).
-            # url-named field → user.contact.url per the cheat-sheet, but here the
-            # value is an arbitrary URL the user wants shortened, not necessarily
-            # the subject's own profile/contact link.
-            data_categories: [user.contact.url] # TODO: verify — may be arbitrary content, consider user.content.public
+            data_categories: [user.contact.url]
           - name: short_code
             description: Base62-encoded identifier derived from id, returned to the user.
             data_categories: [system.operations]
