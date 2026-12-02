@@ -23,6 +23,7 @@ export const shortLinks = pgTable("short_links", {
   longUrl: text("long_url").notNull(),
   ownerUserId: integer("owner_user_id").references(() => users.id),
   safetyReviewed: boolean("safety_reviewed").default(false).notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -35,6 +36,7 @@ export const clickEvents = pgTable("click_events", {
     .references(() => shortLinks.id),
   ipAddress: text("ip_address").notNull(),
   userAgent: text("user_agent"),
+  referrerDomain: text("referrer_domain"),
   clickedAt: timestamp("clicked_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

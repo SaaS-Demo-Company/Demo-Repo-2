@@ -114,8 +114,8 @@
   "mitigations": [
     {
       "id": "M-001",
-      "name": "Deterministic URL protocol/denylist screen plus AI review escalation",
-      "description": "Enforce http/https-only validation, host denylist, and human review for flagged links (src/lib/link-safety.ts).",
+      "name": "Deterministic URL protocol/denylist screen, optional link expiration, and AI review escalation",
+      "description": "Enforce http/https-only validation, host denylist, optional link TTL expiration (src/lib/shortener.ts), and human review for flagged links (src/lib/link-safety.ts).",
       "riskReduction": 60
     },
     {
