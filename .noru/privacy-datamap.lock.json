@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "55faa2e219a5c200d6d0c910effb235f4c7a73ac3d2e58ce142e479d2295ed63",
+    "source_inventory_digest": "f28ed38c76912ed29d3eccb5b688d556f86f722c75844e883480cb0952272e6c",
     "structural_digest": "d34be01aed5e7c2b73baa8cd453a3a663ed42a6d5f299d907d5103b4d99bc998",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -102,7 +102,7 @@
       "method": "text"
     },
     ".github/workflows/noru-grc.yml": {
-      "fingerprint": "46ea8c56e0b6b9712f6764d87c2c686c4b83c6eebc5f35ebc67b9f3e279c3f9e",
+      "fingerprint": "a7eda0aaee127d07c0b780d4b266c82070bcc653cefb091e11f37dc87cf6b0d7",
       "method": "text"
     },
     ".github/workflows/noru-publish.yml": {
