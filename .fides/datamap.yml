@@ -9,13 +9,16 @@
 dataset:
   - fides_key: src_db
     name: "URL Shortener PostgreSQL Schema (src/db/schema.ts)"
-    description: "Drizzle ORM PostgreSQL schema storing user accounts, shortened links, and click analytics."
+    description: "Drizzle ORM PostgreSQL schema storing user accounts, shortened links with optional expiration, and click analytics."
     collections:
       - name: click_events
         fields:
           - name: ip_address
             data_categories:
               - user.device.ip_address
+          - name: referrer_domain
+            data_categories:
+              - user.behavior
           - name: user_agent
             data_categories:
               - user.device.cookie_id
@@ -38,7 +41,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: "Next.js URL shortener providing link creation, redirection, AI safety screening, and abuse rate-limiting."
+    description: "Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, and abuse rate-limiting."
     system_type: Application
     dataset_references:
       - src_db
@@ -56,6 +59,7 @@ system:
         data_categories:
           - user.device.ip_address
           - user.device.cookie_id
+          - user.behavior
         data_use: essential.service.operations
         data_subjects:
           - anonymous_user

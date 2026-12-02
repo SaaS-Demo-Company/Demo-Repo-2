@@ -1,13 +1,13 @@
 {
-  "accepted_manifest_sha256": "d4dd0c6793fdc2ede863fbcc3995db8a3a87437704c2d8cba230bdf5483bc1e7",
+  "accepted_manifest_sha256": "9c3da9310f00cce02ff1c33cf887cafc51019839c25faeea06848bc50654de22",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
     "gap_evidence": {},
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
-    "inventory_digest": "809f0d13d1141f238084b2230da411446c116480dd0515d13835d2970a1a0380",
-    "manifest_semantics_digest": "22524e62e56f425d981ac023646d306fc22479723bab96cbd0bcdafe64fc1d4e",
+    "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
+    "manifest_semantics_digest": "1559be91a68d8708bfad54f8491265a9faf7b3293b2fa6b84701ffea12f59dca",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,8 +18,8 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "f28ed38c76912ed29d3eccb5b688d556f86f722c75844e883480cb0952272e6c",
-    "structural_digest": "d34be01aed5e7c2b73baa8cd453a3a663ed42a6d5f299d907d5103b4d99bc998",
+    "source_inventory_digest": "02f8eb3da5f6e9a97f3c0806f91a2fc21f11baf090250cf699e4f61236beb845",
+    "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
     "uncertainty_history": [],
@@ -28,15 +28,15 @@
   "collections": {
     "src_db/click_events": {
       "refs": [
-        "src/db/schema.ts:31"
+        "src/db/schema.ts:32"
       ],
-      "semantic_digest": "8ac4611797d2bb1298a5901eb12d29c994be3510e5447def298cd365e0966f11"
+      "semantic_digest": "eceef8f3c40d1458059d997b8794a474ad1ff916ad92a413d733c06267f61575"
     },
     "src_db/short_links": {
       "refs": [
         "src/db/schema.ts:20"
       ],
-      "semantic_digest": "ae55f284f85ba332d63d65738761cf75ccae98cbdfc1ce8658a8aa6dc6bb720f"
+      "semantic_digest": "a76615bf1996801e5ec317419488aedfe033dd32573b5f4bd307a7dd4aa4bbcc"
     },
     "src_db/users": {
       "refs": [
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "schema-users-links-clicks": {
-      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "fingerprint": "ff5fdde3a397125840596f1a65ff2bc0e8fefab55bf06297ead0e19823be6b59",
       "method": "typescript_ast",
       "normalizer": "typescript_ast:v2",
       "path": "src/db/schema.ts",
@@ -166,7 +166,7 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "cdd2bdab2bc9f9a6f47d552fa121fa8012610a38dc246336838484872f588695",
+      "fingerprint": "2ccd761152b1a66bfb7412364b0fa9a1f59d62e4ac35cca3de2b51394a78fa8b",
       "method": "json"
     },
     "src/app/favicon.ico": {
@@ -190,17 +190,17 @@
     },
     "src/db/schema.ts": {
       "declarations": {
-        "clickEvents": "afbf8b45b20c21e3f9bb8fe582fbec95506db61b73ca1132dac759fdd98fdc05",
+        "clickEvents": "1c5aeba531d3a97f850ef11f7f2e44bf27f8b731f05a77201bcbaebc4b2520b1",
         "import:boolean": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:integer": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:pgTable": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:serial": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:text": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:timestamp": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
-        "shortLinks": "002ed95a282fefaac16faa6db6dd5046126f68d3c49b1354d8943f11b47b92e0",
+        "shortLinks": "3075e2515d184d0ec72c66121c22e059495ea0d36195d3680b930b55c0a7717a",
         "users": "27e6203afd0a6893e2f2277559529138d40afdf958d67ad14ba5b5d498c732c4"
       },
-      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "fingerprint": "ff5fdde3a397125840596f1a65ff2bc0e8fefab55bf06297ead0e19823be6b59",
       "method": "typescript_ast",
       "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
@@ -219,7 +219,7 @@
     },
     "src/lib/__tests__/shortener.test.ts": {
       "coverage_gap": "for is outside the supported TypeScript grammar",
-      "fingerprint": "9424f931cba4190c5f7bc1099eeb1af80ff6fdbcbdd090883b025969aa5d4703",
+      "fingerprint": "b58eb0e152bc6312e10da1f9b2fcb8cdb6c0e3fd2bf1845a36e63ff78f3bcc58",
       "method": "opaque"
     },
     "src/lib/link-safety.ts": {
@@ -229,7 +229,7 @@
     },
     "src/lib/shortener.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
-      "fingerprint": "c7c60322e4c538a5d53cb6aa93e017574d42ef5b7c0717ac6fdfc56308be3113",
+      "fingerprint": "5f020da0cf8b3d4006173a7075122c1bb8c2ab3bdc4d14b43bee4f0754834de4",
       "method": "opaque"
     },
     "tsconfig.json": {
@@ -241,7 +241,7 @@
     "src_db/click_events/clicked_at": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:38"
+        "src/db/schema.ts:40"
       ],
       "semantic_digest": "877d8afaecf3ba219399cc7232ca119723db0a3584b81b0ad07fc3963792206f",
       "shape": "timestamp(\"clicked_at\",{withTimezone:true}).defaultNow().notNull()"
@@ -249,7 +249,7 @@
     "src_db/click_events/id": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:32"
+        "src/db/schema.ts:33"
       ],
       "semantic_digest": "bcf1c1cc529bc682841fb9ecb7c8c6b31f2187fc59f0e936b0d0a974f4230873",
       "shape": "serial(\"id\").primaryKey()"
@@ -257,15 +257,23 @@
     "src_db/click_events/ip_address": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:36"
+        "src/db/schema.ts:37"
       ],
       "semantic_digest": "cb7efdcc0171519071e40558c6d6cde87affdb64a11b871551b6a5d813c90c77",
       "shape": "text(\"ip_address\").notNull()"
     },
+    "src_db/click_events/referrer_domain": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:39"
+      ],
+      "semantic_digest": "e876f00f8d4e2189a8800daad75ccbc51be9ff55360f675149a0ac7f3d15de07",
+      "shape": "text(\"referrer_domain\")"
+    },
     "src_db/click_events/short_link_id": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:33"
+        "src/db/schema.ts:34"
       ],
       "semantic_digest": "b6d22e1dc4af99779291434eaa4a352ebc765811b8c6194863f4d0baa9f556f5",
       "shape": "integer(\"short_link_id\").notNull().references(()=> shortLinks.id)"
@@ -273,7 +281,7 @@
     "src_db/click_events/user_agent": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:37"
+        "src/db/schema.ts:38"
       ],
       "semantic_digest": "6e29e8e7a56cea3b5d98b3d68f1232487c1ccbe74e52bfeb703767a825bbf901",
       "shape": "text(\"user_agent\")"
@@ -281,10 +289,18 @@
     "src_db/short_links/created_at": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:26"
+        "src/db/schema.ts:27"
       ],
       "semantic_digest": "82b619631fcab2f196f374c9fb0aaec97e977a85964a84f8ecc883ec8fe935e9",
       "shape": "timestamp(\"created_at\",{withTimezone:true}).defaultNow().notNull()"
+    },
+    "src_db/short_links/expires_at": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:26"
+      ],
+      "semantic_digest": "f20c5ee54ef62bbcaaa099005d06c3f7b3042b416ed45607ad367d757859a2d9",
+      "shape": "timestamp(\"expires_at\",{withTimezone:true})"
     },
     "src_db/short_links/id": {
       "kind": "field",
@@ -373,6 +389,7 @@
     "activities": {
       "repository/Abuse prevention and click telemetry": {
         "categories": [
+          "user.behavior",
           "user.device.cookie_id",
           "user.device.ip_address"
         ],
@@ -409,6 +426,9 @@
       "src_db/click_events/ip_address": [
         "user.device.ip_address"
       ],
+      "src_db/click_events/referrer_domain": [
+        "user.behavior"
+      ],
       "src_db/click_events/user_agent": [
         "user.device.cookie_id"
       ],
@@ -427,7 +447,7 @@
     }
   },
   "source": {
-    "derived_digest": "9f8bb454cce745530a05cfb187b95bea5feeacded4361c20bd15782906a82f03",
+    "derived_digest": "67929b03ab074f9d829a143d4b110f200ae245f7857263176a6a4b071ed0ba60",
     "slug": "SaaS-Demo-Company/Demo-Repo-2"
   },
   "system_flows": {},

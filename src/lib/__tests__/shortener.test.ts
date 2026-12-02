@@ -32,4 +32,14 @@ describe("UrlShortener", () => {
     expect(shortener.expand("unknown")).toBeNull();
     expect(shortener.expand("bad!code")).toBeNull();
   });
+
+  it("enforces optional link expiration timestamps", () => {
+    const shortener = new UrlShortener();
+    const expiresAt = new Date("2027-01-01T00:00:00Z");
+    const code = shortener.shorten("https://noru.tech/docs", { expiresAt });
+    expect(shortener.expand(code, new Date("2026-12-31T23:59:59Z"))).toBe(
+      "https://noru.tech/docs"
+    );
+    expect(shortener.expand(code, new Date("2027-01-01T00:00:00Z"))).toBeNull();
+  });
 });
