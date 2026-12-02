@@ -1,0 +1,13 @@
+name: Demo Unpinned Workflow
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - run: echo "unpinned third-party action + write-all permissions"
