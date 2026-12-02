@@ -1,0 +1,15 @@
+version: "0.3"
+fail_on: medium
+rules:
+  agent_change_without_independent_human:
+    enabled: true
+    severity: high
+  approver_is_author:
+    enabled: true
+    severity: high
+  merged_without_independent_approval:
+    enabled: true
+    severity: high
+  unknown_agent_operator:
+    enabled: true
+    severity: medium

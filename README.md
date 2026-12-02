@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo-Repo-2 — Governed SDLC URL Shortener
 
-## Getting Started
+A Next.js 16 + TypeScript + Drizzle ORM URL shortener demonstrating a complete, auditable Software Development Life Cycle (SDLC) powered by [`noru-grc-engineering`](https://github.com/noru-tech/noru-grc-engineering) and integrated with [Noru](https://noru.tech).
 
-First, run the development server:
+## Application Surface
+
+- **Web App**: Next.js 16 + React 19 URL shortener (`src/app/page.tsx`, `src/lib/shortener.ts`)
+- **Database Schema**: Drizzle ORM PostgreSQL schema (`drizzle.config.ts`, `src/db/schema.ts`) storing `users`, `short_links`, and `click_events`
+- **AI Link Safety Screening**: OpenAI SDK (`src/lib/link-safety.ts`) with deterministic pre-screen, CI-gated eval suite (`src/lib/__tests__/link-safety.eval.test.ts`), and EU AI Act Art. 50 disclosure
+- **Container & IaC**: Hardened multi-stage `Dockerfile` (pinned Node 24 LTS Alpine, non-root user, healthcheck) and encrypted AWS Terraform configuration (`infra/main.tf`)
+- **Threat Model & Agent Config**: Open Threat Model (`security/url-shortener.otm.json`) and committed MCP configuration (`.mcp.json`)
+
+## SDLC & Compliance Controls
+
+### Pull Request Checks (Fork-Safe, Offline)
+- **`CI / Build, Lint & Test`**: TypeScript typecheck, ESLint, unit tests, AI safety evals, and Next.js production build
+- **`Noru GRC / validate`**: Whole-repo merge gate (`noru-tech/noru-grc-engineering/actions/enforce`) enforcing `.noru/enforcement.yml`
+- **`Noru GRC Review`**: Branch-diff GRC routing & `.noru/privacy-baseline.yml` policy enforcement (`noru-review-action`)
+- **`CodeQL`**: GitHub Code Scanning for JavaScript/TypeScript and GitHub Actions
+- **`Security / Semgrep & OSV`**: SAST + SCA vulnerability checks (`reaches_forge_alert_store: false` for `findings-ingest`)
+- **`Dependency Review`**: PR dependency vulnerability & license policy gate
+- **`Privacy Check`**: Offline validation of `.noru/privacy-datamap.yml`, `.noru/privacy-datamap.lock.json`, and `.fides/datamap.yml`
+- **`Agent Change Control`**: `acc` PR check + rolling-window segregation of duties (`change-control`)
+- **Noru Code GitHub App Checks** (when installed): `Noru Code`, `Noru Code / Change record`, `Noru Code / Dependencies`, `Noru Code / Security review`, `Noru Code / Threat model`
+
+### Protected Post-Merge Publication & Deployment
+- **`Noru Publish`** (`push` to `main`, `environment: compliance`): OIDC token exchange (`NORU_TRUST_ID`) publishing `.fides/datamap.yml` and eligible `noru-grc-engineering` pieces to Noru
+- **`Deploy`**: Environment-separated `staging` → `production` pipeline with branch-restricted `production` environment and isolated secrets
+
+## Local Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run typecheck
+bun run lint
+bun test
+bun run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

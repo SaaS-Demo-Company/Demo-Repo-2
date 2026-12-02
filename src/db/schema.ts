@@ -1,0 +1,41 @@
+import {
+  boolean,
+  integer,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  displayName: text("display_name").notNull(),
+  apiKeyHash: text("api_key_hash"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const shortLinks = pgTable("short_links", {
+  id: serial("id").primaryKey(),
+  shortCode: text("short_code").notNull().unique(),
+  longUrl: text("long_url").notNull(),
+  ownerUserId: integer("owner_user_id").references(() => users.id),
+  safetyReviewed: boolean("safety_reviewed").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const clickEvents = pgTable("click_events", {
+  id: serial("id").primaryKey(),
+  shortLinkId: integer("short_link_id")
+    .notNull()
+    .references(() => shortLinks.id),
+  ipAddress: text("ip_address").notNull(),
+  userAgent: text("user_agent"),
+  clickedAt: timestamp("clicked_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});

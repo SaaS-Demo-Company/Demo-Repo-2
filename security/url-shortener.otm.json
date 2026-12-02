@@ -1,0 +1,134 @@
+{
+  "otmVersion": "0.2.0",
+  "project": {
+    "name": "Demo-Repo-2 URL Shortener",
+    "id": "demo-repo-2-url-shortener",
+    "description": "Governed Next.js URL shortener with PostgreSQL storage and AI-assisted link safety screening"
+  },
+  "representations": [
+    {
+      "name": "Codebase",
+      "id": "codebase",
+      "type": "code",
+      "repository": {
+        "url": "https://github.com/SaaS-Demo-Company/Demo-Repo-2"
+      }
+    }
+  ],
+  "trustZones": [
+    {
+      "id": "tz-internet",
+      "name": "Public Internet",
+      "risk": { "trustRating": 1 }
+    },
+    {
+      "id": "tz-app",
+      "name": "Application VPC",
+      "risk": { "trustRating": 7 }
+    },
+    {
+      "id": "tz-data",
+      "name": "Private Data Subnet",
+      "risk": { "trustRating": 9 }
+    },
+    {
+      "id": "tz-third-party",
+      "name": "Third-Party AI Provider",
+      "risk": { "trustRating": 5 }
+    }
+  ],
+  "components": [
+    {
+      "id": "comp-web-app",
+      "name": "Next.js URL Shortener Web App",
+      "type": "web-application",
+      "parent": { "trustZone": "tz-app" }
+    },
+    {
+      "id": "comp-postgres",
+      "name": "PostgreSQL Shortener Database (users, short_links, click_events)",
+      "type": "rds",
+      "parent": { "trustZone": "tz-data" }
+    },
+    {
+      "id": "comp-s3-exports",
+      "name": "Encrypted Audit Exports S3 Bucket",
+      "type": "s3",
+      "parent": { "trustZone": "tz-data" }
+    },
+    {
+      "id": "comp-openai-safety",
+      "name": "OpenAI Link Safety Classifier (gpt-4o-mini)",
+      "type": "external-service",
+      "parent": { "trustZone": "tz-third-party" }
+    }
+  ],
+  "dataflows": [
+    {
+      "id": "df-user-to-web",
+      "name": "HTTPS shorten/redirect request",
+      "source": "comp-web-app",
+      "destination": "comp-postgres",
+      "bidirectional": true
+    },
+    {
+      "id": "df-web-to-openai",
+      "name": "Destination URL safety screening",
+      "source": "comp-web-app",
+      "destination": "comp-openai-safety",
+      "bidirectional": true
+    }
+  ],
+  "threats": [
+    {
+      "id": "T-001",
+      "name": "Open redirect / malicious destination abuse",
+      "description": "Attackers shorten phishing or malware URLs to disguise destinations behind the shortener domain.",
+      "categories": ["Spoofing", "Tampering"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 70
+      }
+    },
+    {
+      "id": "T-002",
+      "name": "Unauthorized access to stored user emails and click IP logs",
+      "description": "Exposure of PostgreSQL database containing user emails, API key hashes, and click IP addresses.",
+      "categories": ["Information Disclosure"],
+      "risk": {
+        "likelihood": 30,
+        "impact": 80
+      }
+    },
+    {
+      "id": "T-003",
+      "name": "Prompt injection or evasion in AI link safety classifier",
+      "description": "Crafted URL payloads attempt to bypass LLM safety screening.",
+      "categories": ["Tampering", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 60
+      }
+    }
+  ],
+  "mitigations": [
+    {
+      "id": "M-001",
+      "name": "Deterministic URL protocol/denylist screen plus AI review escalation",
+      "description": "Enforce http/https-only validation, host denylist, and human review for flagged links (src/lib/link-safety.ts).",
+      "riskReduction": 60
+    },
+    {
+      "id": "M-002",
+      "name": "Encrypted private RDS with Secrets Manager credentials and strict Fideslang data map governance",
+      "description": "RDS is non-public, KMS-encrypted, and schema changes are gated by Noru privacy-datamap CI checks.",
+      "riskReduction": 70
+    },
+    {
+      "id": "M-003",
+      "name": "Deterministic pre-screen and CI-gated safety eval suite",
+      "description": "Deterministic rules run before model invocation and src/lib/__tests__/link-safety.eval.test.ts gates every PR.",
+      "riskReduction": 50
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: Noru GRC Review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Noru GRC Review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - uses: noru-tech/noru-review-action@ba459f19aec2aef939dbef7e91cb5fc2b8acaac6 # v0
+        with:
+          base-ref: origin/${{ github.base_ref }}
+          mode: ${{ vars.NORU_GRC_MODE || 'gate' }}
+          baseline: .noru/privacy-baseline.yml
+          gate-on-new: "true"
+          summary: "true"

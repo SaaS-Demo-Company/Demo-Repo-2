@@ -1,0 +1,32 @@
+version: 1
+adoption:
+  mode: strict
+pieces:
+  privacy-datamap:
+    required: true
+  ai-inventory:
+    required: true
+  dev-agents:
+    required: true
+reviews:
+  minimum_approvals: 1
+  dismiss_stale_approvals: true
+  require_last_push_approval: true
+  require_code_owner_review: true
+  require_thread_resolution: true
+ownership:
+  grc_reviewers: "@SaaS-Demo-Company/grc-reviewers"
+  privacy_reviewers: "@SaaS-Demo-Company/privacy-reviewers"
+  security_reviewers: "@SaaS-Demo-Company/security-reviewers"
+  break_glass: "@SaaS-Demo-Company/security-reviewers"
+exceptions:
+  maximum_days: 90
+  require_named_owner: true
+  require_rationale: true
+github:
+  target: default_branch
+  scope: repository
+  ruleset_name: "Noru GRC — governed development"
+  required_check: "Noru GRC / validate"
+  action_sha: "2e22dfff542a15c11141e5d92c71bb59538b1927"
+  enforcement: active

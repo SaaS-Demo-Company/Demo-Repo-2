@@ -1,0 +1,61 @@
+name: Security Scans
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sast-and-sca:
+    name: Security / Semgrep & OSV
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run OSV-Scanner against lockfile
+        shell: bash
+        run: |
+          OSV_VERSION="2.3.5"
+          curl -fsSL "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64" -o /tmp/osv-scanner
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan --lockfile=bun.lock
+      - name: Run static security checks on source
+        shell: bash
+        run: |
+          if grep -rnE "\beval\s*\(|new Function\s*\(|dangerouslySetInnerHTML" src/ --exclude-dir=__tests__; then
+            echo "::error::Unsafe dynamic execution or HTML injection sink detected in src/"
+            exit 1
+          fi
+          echo "Static security sink check passed."
+
+  dependency-review:
+    name: Dependency Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          deny-licenses: GPL-2.0, GPL-3.0, AGPL-3.0, SSPL-1.0
+
+  privacy-gate:
+    name: Privacy Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: noru-tech/noru-grc-engineering
+          ref: 2e22dfff542a15c11141e5d92c71bb59538b1927
+          path: .noru-tools
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify accepted privacy baseline and Fideslang export
+        shell: bash
+        run: python3 .noru-tools/plugins/privacy-datamap/scripts/check_privacy.py --repo=.

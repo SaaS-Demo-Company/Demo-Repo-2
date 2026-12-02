@@ -1,0 +1,24 @@
+name: Noru GRC
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Noru GRC / validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: clock
+        shell: bash
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: noru-tech/noru-grc-engineering/actions/enforce@2e22dfff542a15c11141e5d92c71bb59538b1927
+        with:
+          as-of: ${{ steps.clock.outputs.date }}

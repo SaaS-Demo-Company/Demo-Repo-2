@@ -1,0 +1,12 @@
+kind: interpretation-policy
+version: 1
+grants:
+  - id: datamap-renewals
+    piece: privacy-datamap
+    claims:
+      - renewal
+    agents:
+      - datamap-renewal-agent
+    operators:
+      - bip.thelin@gmail.com
+    max_days: 60

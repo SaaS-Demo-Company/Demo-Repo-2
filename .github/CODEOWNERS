@@ -1,0 +1,16 @@
+# Default repository owner (required for Noru sdlc.repo_docs / AM-05)
+* @SaaS-Demo-Company/engineering
+
+# Privacy & infrastructure ownership
+/src/db/ @SaaS-Demo-Company/privacy-reviewers
+/.fides/ @SaaS-Demo-Company/privacy-reviewers
+/infra/ @SaaS-Demo-Company/security-reviewers
+/security/ @SaaS-Demo-Company/security-reviewers
+/.github/workflows/ @SaaS-Demo-Company/security-reviewers
+
+# BEGIN NORU GRC ENFORCEMENT
+/.noru/ @SaaS-Demo-Company/grc-reviewers
+/.github/CODEOWNERS @SaaS-Demo-Company/grc-reviewers
+/.github/workflows/noru-*.yml @SaaS-Demo-Company/grc-reviewers
+/.github/actions/ @SaaS-Demo-Company/security-reviewers
+# END NORU GRC ENFORCEMENT

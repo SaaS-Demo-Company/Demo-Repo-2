@@ -1,0 +1,46 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-staging:
+    name: Deploy / Staging
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify staging environment target
+        shell: bash
+        env:
+          TARGET: ${{ secrets.STAGING_DEPLOY_TARGET }}
+        run: |
+          if [ -z "$TARGET" ]; then
+            echo "STAGING_DEPLOY_TARGET is not configured"
+            exit 1
+          fi
+          echo "Staging deployment target verified (environment-scoped secret present)."
+
+  deploy-production:
+    name: Deploy / Production
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verify production environment target
+        shell: bash
+        env:
+          TARGET: ${{ secrets.PROD_DEPLOY_TARGET }}
+        run: |
+          if [ -z "$TARGET" ]; then
+            echo "PROD_DEPLOY_TARGET is not configured"
+            exit 1
+          fi
+          echo "Production deployment target verified (isolated environment secret on protected branch)."

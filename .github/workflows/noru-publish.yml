@@ -1,0 +1,67 @@
+name: Noru Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: noru-publish-demo-repo-2
+  cancel-in-progress: false
+
+jobs:
+  publish-grc:
+    name: Noru Publish / GRC & Data Map
+    runs-on: ubuntu-latest
+    environment: compliance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: noru-tech/noru-grc-engineering
+          ref: 2e22dfff542a15c11141e5d92c71bb59538b1927
+          path: .noru-tools
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check Noru CI Trust configuration
+        id: trust
+        shell: bash
+        env:
+          NORU_TRUST_ID: ${{ vars.NORU_TRUST_ID }}
+        run: |
+          if [ -n "$NORU_TRUST_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "NORU_TRUST_ID repository variable is not set yet; skipping live Noru publish."
+          fi
+      - name: Publish dev-agents inventory to Noru via OIDC
+        if: steps.trust.outputs.configured == 'true'
+        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        with:
+          piece: dev-agents
+          steps: all
+          trust-id: ${{ vars.NORU_TRUST_ID }}
+          summary: "true"
+      - name: Publish Fideslang data map to Noru via OIDC
+        if: steps.trust.outputs.configured == 'true'
+        shell: bash
+        env:
+          NORU_TRUST_ID: ${{ vars.NORU_TRUST_ID }}
+          NORU_API_BASE_URL: ${{ vars.NORU_API_BASE_URL || 'https://api.noru.tech' }}
+          NORU_SOURCE_SLUG: demo-repo-2
+          NORU_SOURCE_NAME: Demo-Repo-2 URL Shortener
+        run: |
+          TOKEN=$(python3 .noru-tools/scripts/ci_credential.py --trust-id="$NORU_TRUST_ID" --api-url="$NORU_API_BASE_URL")
+          NORU_API_KEY="$TOKEN" python3 .noru-tools/plugins/privacy-datamap/scripts/publish_datamap.py \
+            .fides/datamap.yml \
+            --publish \
+            --branch="${GITHUB_REF_NAME}" \
+            --commit-sha="${GITHUB_SHA}"

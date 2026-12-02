@@ -1,0 +1,10 @@
+.git
+.github
+.next
+.noru/.cache
+node_modules
+infra
+security
+README.md
+.DS_Store
+.env*

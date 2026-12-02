@@ -1,0 +1,22 @@
+name: Agent Change Control
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  acc:
+    name: Agent Change Control
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: noru-tech/agent-change-control@b2cc82b5c7d0e14cf2c016ca3010cae026862b0d # v0.8.0
+        with:
+          policy: .agent-change-control/policy.yml
+          fail-on: high

@@ -1,0 +1,93 @@
+version: 0.17.0
+piece: ai-inventory
+source:
+  slug: SaaS-Demo-Company/Demo-Repo-2
+  commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
+  branch: main
+  generated_by: ai-inventory@0.17.0
+  derived_digest: 061e0aaa7b73b63fb5773dbd919936535a15065a93dab72e9c446668606235af
+providers:
+  - key: openai
+    vendor_name: OpenAI
+    category: software_as_a_service
+    endpoints:
+      - https://api.openai.com/v1
+    claims:
+      - kind: no_training
+        value: OpenAI API business data is not used to train models by default
+        source:
+          type: vendor_documentation
+          url: https://openai.com/enterprise-privacy/
+          retrieved_on: "2026-12-02"
+        interpretation:
+          owner: bip.thelin@gmail.com
+          decided_at: "2026-12-02"
+          expires_at: "2027-06-02"
+          rationale: >-
+            Verified against OpenAI enterprise API privacy documentation; only destination URLs
+            (never user emails or IP addresses) are transmitted for safety classification.
+    refs:
+      - "README.md:9"
+      - "package.json:16"
+      - "security/url-shortener.otm.json:60"
+      - "security/url-shortener.otm.json:61"
+      - "security/url-shortener.otm.json:75"
+      - "security/url-shortener.otm.json:78"
+      - "src/lib/link-safety.ts:1"
+      - "src/lib/link-safety.ts:31"
+      - "src/lib/link-safety.ts:87"
+      - "src/lib/link-safety.ts:88"
+    interpretation:
+      owner: bip.thelin@gmail.com
+      decided_at: "2026-12-02"
+      expires_at: "2027-06-02"
+      rationale: >-
+        OpenAI API is called exclusively from src/lib/link-safety.ts to screen destination URLs
+        for phishing and malware indicators after deterministic rule checks.
+ai_systems:
+  - key: openai
+    name: URL Link Safety Classifier
+    purpose: Screen user-submitted destination URLs for phishing and malware indicators and escalate flagged links to human review.
+    provider: openai
+    models:
+      - gpt-4o-mini
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_review_before_action
+        description: Flagged URLs return review_required and are queued for manual reviewer approval before activation.
+        refs:
+          - "src/lib/link-safety.ts:66"
+          - "src/lib/link-safety.ts:108"
+    evals:
+      ci_gated: true
+      suites:
+        - name: link-safety-eval
+          path: src/lib/__tests__/link-safety.eval.test.ts
+          refs:
+            - "src/lib/__tests__/link-safety.eval.test.ts:1"
+    data_categories:
+      - user.contact.url
+    refs:
+      - "README.md:9"
+      - "package.json:16"
+      - "security/url-shortener.otm.json:60"
+      - "security/url-shortener.otm.json:61"
+      - "security/url-shortener.otm.json:75"
+      - "security/url-shortener.otm.json:78"
+      - "src/lib/link-safety.ts:1"
+      - "src/lib/link-safety.ts:31"
+      - "src/lib/link-safety.ts:87"
+      - "src/lib/link-safety.ts:88"
+    interpretation:
+      owner: bip.thelin@gmail.com
+      decided_at: "2026-12-02"
+      expires_at: "2027-06-02"
+      rationale: >-
+        Assistive classification only: deterministic denylists enforce hard blocks and AI flags
+        escalate to human review; CI gates every PR on the eval suite.
+findings:
+  prohibited_practices: []
+  transparency_obligations: []
+  role_and_risk: []
+  standards_alignment: []

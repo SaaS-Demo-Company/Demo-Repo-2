@@ -1,0 +1,50 @@
+version: 0.17.0
+piece: dev-agents
+source:
+  slug: SaaS-Demo-Company/Demo-Repo-2
+  commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
+  branch: main
+  generated_by: dev-agents@0.17.0
+  derived_digest: d3ff20776ce360d6b37c56b78903eb6f5656a7819165094abc5a92b416bdde57
+agents: []
+mcp_servers:
+  - key: claude-code.noru
+    file: ".mcp.json"
+    tool: claude-code
+    name: noru
+    transport: http
+    host: api.noru.tech
+    supplier: mcp.claude-code.noru
+    refs:
+      - ".mcp.json:3"
+plugins: []
+suppliers:
+  - key: mcp.claude-code.noru
+    vendor_name: Noru Technologies
+    category: software_as_a_service
+    refs:
+      - ".mcp.json:3"
+    interpretation:
+      owner: bip.thelin@gmail.com
+      decided_at: "2026-12-02"
+      expires_at: "2027-06-02"
+      rationale: >-
+        Noru MCP server (https://api.noru.tech/v1/mcp) is our approved compliance platform
+        endpoint configured in .mcp.json with zero embedded credentials.
+queue_snapshot:
+  fetched_at: "2026-12-02T12:00:00Z"
+  via:
+    - getOrganizationControls
+    - getControlContext
+  controls: []
+control_mappings: []
+attestation:
+  refs:
+    - ".mcp.json:1"
+  interpretation:
+    owner: bip.thelin@gmail.com
+    decided_at: "2026-12-02"
+    expires_at: "2027-06-02"
+    rationale: >-
+      Reviewed committed agent configuration (.mcp.json) against approved vendor list; only
+      the hosted Noru MCP endpoint is declared.

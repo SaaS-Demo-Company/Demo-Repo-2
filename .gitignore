@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# noru local working cache (contains derived facts, queues, plans, receipts)
+.noru/.cache/
+

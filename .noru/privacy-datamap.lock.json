@@ -1,0 +1,441 @@
+{
+  "accepted_manifest_sha256": "d4dd0c6793fdc2ede863fbcc3995db8a3a87437704c2d8cba230bdf5483bc1e7",
+  "classification_review": {
+    "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
+    "diagnostic_history": [],
+    "gap_evidence": {},
+    "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "gap_resolutions": [],
+    "inventory_digest": "809f0d13d1141f238084b2230da411446c116480dd0515d13835d2970a1a0380",
+    "manifest_semantics_digest": "22524e62e56f425d981ac023646d306fc22479723bab96cbd0bcdafe64fc1d4e",
+    "migration_exclusions": {
+      "paths": [],
+      "roots": [
+        "drizzle"
+      ],
+      "support_paths": []
+    },
+    "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
+    "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
+    "shape_observations": {},
+    "source_inventory_digest": "55faa2e219a5c200d6d0c910effb235f4c7a73ac3d2e58ce142e479d2295ed63",
+    "structural_digest": "d34be01aed5e7c2b73baa8cd453a3a663ed42a6d5f299d907d5103b4d99bc998",
+    "uncertainty_evidence": {},
+    "uncertainty_fields": {},
+    "uncertainty_history": [],
+    "version": 2
+  },
+  "collections": {
+    "src_db/click_events": {
+      "refs": [
+        "src/db/schema.ts:31"
+      ],
+      "semantic_digest": "8ac4611797d2bb1298a5901eb12d29c994be3510e5447def298cd365e0966f11"
+    },
+    "src_db/short_links": {
+      "refs": [
+        "src/db/schema.ts:20"
+      ],
+      "semantic_digest": "ae55f284f85ba332d63d65738761cf75ccae98cbdfc1ce8658a8aa6dc6bb720f"
+    },
+    "src_db/users": {
+      "refs": [
+        "src/db/schema.ts:10"
+      ],
+      "semantic_digest": "7c286396e2a624b192eae959961bbe79477452b174112efcc2ad5f331df203b7"
+    }
+  },
+  "dependencies": {
+    "schema-users-links-clicks": {
+      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "method": "typescript_ast",
+      "normalizer": "typescript_ast:v2",
+      "path": "src/db/schema.ts",
+      "refs": [
+        "src/db/schema.ts:1"
+      ],
+      "selector": "",
+      "targets": [
+        "system:repository"
+      ]
+    }
+  },
+  "discovery_sources": {
+    ".agent-change-control/policy.yml": {
+      "fingerprint": "3f9178e61972aa3ee2a682680e80ef2e20b46ecf7bffd6275cc79ab9bca33810",
+      "method": "text"
+    },
+    ".cursor/rules/noru.mdc": {
+      "fingerprint": "cc760be4d56b104a93ec4e723d487414839c74541f4eb1bbf52157c7c3c9d53f",
+      "method": "text"
+    },
+    ".dockerignore": {
+      "fingerprint": "3e1676fc244b3abbb7b2041ae4ec399db1cf824461f948f423d09f85752d419d",
+      "method": "text"
+    },
+    ".github/CODEOWNERS": {
+      "fingerprint": "29d5fd456dcb5090e1a6e22618d444b92d751e8594575acd5f212ffe42b621b4",
+      "method": "text"
+    },
+    ".github/dependabot.yml": {
+      "fingerprint": "2df046fba7a6501798a32f157345c0fc95bd96ad97123516e02440f60e613c74",
+      "method": "text"
+    },
+    ".github/workflows/change-control.yml": {
+      "fingerprint": "1d8de5418e46c937507a46fcf61077ca2ab5cfb5f8cf29147199c4c6efd0e326",
+      "method": "text"
+    },
+    ".github/workflows/ci.yml": {
+      "fingerprint": "e737e09c7c9b411f76febe92e15af8937a8928cd11eff21a040beab5d7b58951",
+      "method": "text"
+    },
+    ".github/workflows/codeql.yml": {
+      "fingerprint": "6207c7283e5c1be8c79e4ca3d5e5d2f7451ac0639835f9381d5e6a6b2e9f9c92",
+      "method": "text"
+    },
+    ".github/workflows/deploy.yml": {
+      "fingerprint": "dd6e9652be6f63ecd6a4dc915d55da8fb2b7e857214ba9718de032f10443e606",
+      "method": "text"
+    },
+    ".github/workflows/noru-grc-review.yml": {
+      "fingerprint": "5f68bcc437cd18feb53db1c39196b3dbf85a99ce012e53905fa175eb6bdebb01",
+      "method": "text"
+    },
+    ".github/workflows/noru-grc.yml": {
+      "fingerprint": "46ea8c56e0b6b9712f6764d87c2c686c4b83c6eebc5f35ebc67b9f3e279c3f9e",
+      "method": "text"
+    },
+    ".github/workflows/noru-publish.yml": {
+      "fingerprint": "9199e0305ede0f961c3b3a9097ed83723ebb734d621967c88835b7a0bfd44209",
+      "method": "text"
+    },
+    ".github/workflows/security-scans.yml": {
+      "fingerprint": "99aea12646f1fa23edb160c5b93abdaca9d24065fafeee34851ebd2e936f9aff",
+      "method": "text"
+    },
+    ".gitignore": {
+      "fingerprint": "7570b7b928ac3109a8fe05640400bf47b5a01137dbe6fde64a454d14d259077d",
+      "method": "text"
+    },
+    ".mcp.json": {
+      "fingerprint": "8dfd25a4a69d3095aa2ec0a3870cf798d8bee883fc7eac251e1c7b4ae62e60da",
+      "method": "json"
+    },
+    ".nvmrc": {
+      "fingerprint": "40d606d5925ec317ae800967320e31416c5a909bffa760d85730a00f91ffa720",
+      "method": "text"
+    },
+    "Dockerfile": {
+      "fingerprint": "82391f0a572000fa7695c2dcf92847516d9f283bbcff687055571568609dc3cf",
+      "method": "text"
+    },
+    "LICENSE": {
+      "fingerprint": "0580053a831a86416a9ccd92c8f2af2f62b7319843534d0109e8402602e66be0",
+      "method": "text"
+    },
+    "bun.lock": {
+      "fingerprint": "f1e5568ad7e6b192799d763b1a1744c591f87b40af695f093ee54edc8fd33eba",
+      "method": "text"
+    },
+    "drizzle.config.ts": {
+      "coverage_gap": "unsupported TypeScript declaration modifiers",
+      "fingerprint": "004b57965b73b77373a2f57ce0d78f368603a0b7361783b57c11325b8372ce5e",
+      "method": "opaque"
+    },
+    "eslint.config.mjs": {
+      "coverage_gap": "unsupported TypeScript declaration modifiers",
+      "fingerprint": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
+      "method": "opaque"
+    },
+    "infra/main.tf": {
+      "fingerprint": "53fabc4fcd43da77b27eab081c1a343a8cf60b594b6612502e5185227778a56c",
+      "method": "text"
+    },
+    "next.config.ts": {
+      "coverage_gap": "unsupported TypeScript declaration modifiers",
+      "fingerprint": "496898063c834c666510bdb5bb472bcf08e01ca8eef297da101ad12680c8fc93",
+      "method": "opaque"
+    },
+    "package.json": {
+      "fingerprint": "409c52b0049ba75dc0a4f43a7fd96c74e5ce36a06299b48f9e990e5a8e2dc5d9",
+      "method": "json"
+    },
+    "postcss.config.mjs": {
+      "coverage_gap": "unsupported TypeScript declaration modifiers",
+      "fingerprint": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+      "method": "opaque"
+    },
+    "security/url-shortener.otm.json": {
+      "fingerprint": "cdd2bdab2bc9f9a6f47d552fa121fa8012610a38dc246336838484872f588695",
+      "method": "json"
+    },
+    "src/app/favicon.ico": {
+      "coverage_gap": "'utf-8' codec can't decode byte 0x96 in position 50: invalid start byte",
+      "fingerprint": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+      "method": "opaque"
+    },
+    "src/app/globals.css": {
+      "fingerprint": "601d9bdc96bec193f0568998497850e1ca8b5ace5e11529b3a918621f5a82b77",
+      "method": "text"
+    },
+    "src/app/layout.tsx": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "e65025ca7842d1b3ec1fcb41768f974cfbb9c5ca85abb2fb2ace6dfa4ac4f860",
+      "method": "opaque"
+    },
+    "src/app/page.tsx": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "08b4c144931eb5da5dabce47fcdb1f656b06d491f97563e8b5ec85a0b8038202",
+      "method": "opaque"
+    },
+    "src/db/schema.ts": {
+      "declarations": {
+        "clickEvents": "afbf8b45b20c21e3f9bb8fe582fbec95506db61b73ca1132dac759fdd98fdc05",
+        "import:boolean": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "import:integer": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "import:pgTable": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "import:serial": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "import:text": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "import:timestamp": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
+        "shortLinks": "002ed95a282fefaac16faa6db6dd5046126f68d3c49b1354d8943f11b47b92e0",
+        "users": "27e6203afd0a6893e2f2277559529138d40afdf958d67ad14ba5b5d498c732c4"
+      },
+      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "method": "typescript_ast",
+      "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "src/lib/__tests__/link-safety.eval.test.ts": {
+      "declarations": {
+        "import:LINK_SAFETY_DISCLOSURE": "33224000d4a8e726ed25112028006f65b11312743aa1616315a0ed346368fef7",
+        "import:assessLinkSafety": "33224000d4a8e726ed25112028006f65b11312743aa1616315a0ed346368fef7",
+        "import:describe": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:expect": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:it": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:screenUrlDeterministic": "33224000d4a8e726ed25112028006f65b11312743aa1616315a0ed346368fef7"
+      },
+      "fingerprint": "9e8739e4b99dfa06f1e4eba1dae8c2d55a2f980e148b265943a051b0e3e21b37",
+      "method": "typescript_ast",
+      "module_fingerprint": "077401c146012e76ab6b878a7ec242cef464c4537adea7dec633ad8b9d9305c9"
+    },
+    "src/lib/__tests__/shortener.test.ts": {
+      "coverage_gap": "for is outside the supported TypeScript grammar",
+      "fingerprint": "9424f931cba4190c5f7bc1099eeb1af80ff6fdbcbdd090883b025969aa5d4703",
+      "method": "opaque"
+    },
+    "src/lib/link-safety.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "10592289702554f61dac4fc500233620ce86b786bfd8d86165de43368ba28c00",
+      "method": "opaque"
+    },
+    "src/lib/shortener.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "c7c60322e4c538a5d53cb6aa93e017574d42ef5b7c0717ac6fdfc56308be3113",
+      "method": "opaque"
+    },
+    "tsconfig.json": {
+      "fingerprint": "5f0764b36c3d5836621a984144532fa3e2a0f966b302f6477e4fb8c36a096e85",
+      "method": "json"
+    }
+  },
+  "entities": {
+    "src_db/click_events/clicked_at": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:38"
+      ],
+      "semantic_digest": "877d8afaecf3ba219399cc7232ca119723db0a3584b81b0ad07fc3963792206f",
+      "shape": "timestamp(\"clicked_at\",{withTimezone:true}).defaultNow().notNull()"
+    },
+    "src_db/click_events/id": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:32"
+      ],
+      "semantic_digest": "bcf1c1cc529bc682841fb9ecb7c8c6b31f2187fc59f0e936b0d0a974f4230873",
+      "shape": "serial(\"id\").primaryKey()"
+    },
+    "src_db/click_events/ip_address": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:36"
+      ],
+      "semantic_digest": "cb7efdcc0171519071e40558c6d6cde87affdb64a11b871551b6a5d813c90c77",
+      "shape": "text(\"ip_address\").notNull()"
+    },
+    "src_db/click_events/short_link_id": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:33"
+      ],
+      "semantic_digest": "b6d22e1dc4af99779291434eaa4a352ebc765811b8c6194863f4d0baa9f556f5",
+      "shape": "integer(\"short_link_id\").notNull().references(()=> shortLinks.id)"
+    },
+    "src_db/click_events/user_agent": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:37"
+      ],
+      "semantic_digest": "6e29e8e7a56cea3b5d98b3d68f1232487c1ccbe74e52bfeb703767a825bbf901",
+      "shape": "text(\"user_agent\")"
+    },
+    "src_db/short_links/created_at": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:26"
+      ],
+      "semantic_digest": "82b619631fcab2f196f374c9fb0aaec97e977a85964a84f8ecc883ec8fe935e9",
+      "shape": "timestamp(\"created_at\",{withTimezone:true}).defaultNow().notNull()"
+    },
+    "src_db/short_links/id": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:21"
+      ],
+      "semantic_digest": "137bcdf63b062e06ff1bb668f703482ea9c5db26076009b73744d24483c9b2bd",
+      "shape": "serial(\"id\").primaryKey()"
+    },
+    "src_db/short_links/long_url": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:23"
+      ],
+      "semantic_digest": "109c49c86011a869433e7cf454685dd177faaad3b307b3dbdcbccd9d7ef94cee",
+      "shape": "text(\"long_url\").notNull()"
+    },
+    "src_db/short_links/owner_user_id": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:24"
+      ],
+      "semantic_digest": "2a0a170b14264d305855802528daaf04b706dac976035b671514b2425e34094b",
+      "shape": "integer(\"owner_user_id\").references(()=> users.id)"
+    },
+    "src_db/short_links/safety_reviewed": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:25"
+      ],
+      "semantic_digest": "c66b0c904847d5089414e2c788683368ef1208ceb6cb50d369bde4acc75d4924",
+      "shape": "boolean(\"safety_reviewed\").default(false).notNull()"
+    },
+    "src_db/short_links/short_code": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:22"
+      ],
+      "semantic_digest": "f163c5022fe4107789a9bb37a3c4b9682cc965d7af160f54984e59f41dc8c9a2",
+      "shape": "text(\"short_code\").notNull().unique()"
+    },
+    "src_db/users/api_key_hash": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:14"
+      ],
+      "semantic_digest": "1236aa5a463d77799666ab16faf20cc158da7fafa7b580078349bd5ef694ef0b",
+      "shape": "text(\"<redacted>\")"
+    },
+    "src_db/users/created_at": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:15"
+      ],
+      "semantic_digest": "c6a4d8932610dcf50216c03e7d173858e11fe826ce3aad2c0d0bab189ecb70a5",
+      "shape": "timestamp(\"created_at\",{withTimezone:true}).defaultNow().notNull()"
+    },
+    "src_db/users/display_name": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:13"
+      ],
+      "semantic_digest": "966327b92edaa304696220599f7f5a655e7c0e9c0fad130ffe34261b3f77d2b1",
+      "shape": "text(\"display_name\").notNull()"
+    },
+    "src_db/users/email": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:12"
+      ],
+      "semantic_digest": "a89a6d9aaec3d36367c753fbb123a18367678d5cf769d0ae403d497bc32f169f",
+      "shape": "text(\"email\").notNull().unique()"
+    },
+    "src_db/users/id": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:11"
+      ],
+      "semantic_digest": "836e4b635a14f629e2a06f7d3463bfa39ef27930db6d05fc844b7af0b02cc642",
+      "shape": "serial(\"id\").primaryKey()"
+    }
+  },
+  "observation_format": "structural-v2",
+  "piece": "privacy-datamap",
+  "semantic_snapshot": {
+    "activities": {
+      "repository/Abuse prevention and click telemetry": {
+        "categories": [
+          "user.device.cookie_id",
+          "user.device.ip_address"
+        ],
+        "purposes": [
+          "essential.service.operations"
+        ],
+        "recipients": [],
+        "subjects": [
+          "anonymous_user"
+        ]
+      },
+      "repository/Provide URL shortening and account management": {
+        "categories": [
+          "user.authorization.credentials",
+          "user.contact.email",
+          "user.contact.url",
+          "user.name"
+        ],
+        "purposes": [
+          "essential.service"
+        ],
+        "recipients": [],
+        "subjects": [
+          "customer"
+        ]
+      }
+    },
+    "collections": [
+      "src_db/click_events",
+      "src_db/short_links",
+      "src_db/users"
+    ],
+    "fields": {
+      "src_db/click_events/ip_address": [
+        "user.device.ip_address"
+      ],
+      "src_db/click_events/user_agent": [
+        "user.device.cookie_id"
+      ],
+      "src_db/short_links/long_url": [
+        "user.contact.url"
+      ],
+      "src_db/users/api_key_hash": [
+        "user.authorization.credentials"
+      ],
+      "src_db/users/display_name": [
+        "user.name"
+      ],
+      "src_db/users/email": [
+        "user.contact.email"
+      ]
+    }
+  },
+  "source": {
+    "derived_digest": "9f8bb454cce745530a05cfb187b95bea5feeacded4361c20bd15782906a82f03",
+    "slug": "SaaS-Demo-Company/Demo-Repo-2"
+  },
+  "system_flows": {},
+  "systems": {
+    "repository": [
+      "src_db"
+    ]
+  },
+  "taxonomy_digest": "2d427c20feb4d20245fb162b965f7ccbaf559f1799e7681e6dbaaa39b391005d",
+  "version": "1.0.0"
+}

@@ -1,0 +1,55 @@
+version: 0.17.0
+kind: privacy-baseline
+source:
+  pinned_from:
+    fetched_at: "2026-12-02T12:00:00Z"
+    via:
+      - getPrivacyTaxonomy
+      - getPrivacySettings
+      - getRopa
+    note: Agreed privacy taxonomy floor for Demo-Repo-2 URL Shortener.
+data_categories:
+  allow:
+    - user.contact.email
+    - user.contact.url
+    - user.name
+    - user.authorization
+    - user.device
+    - user.behavior
+    - system.operations
+  deny:
+    - user.health_and_medical
+    - user.biometric
+    - user.government_id
+    - user.financial
+data_uses:
+  allow:
+    - essential.service
+    - essential.service.operations
+    - analytics.reporting
+  deny:
+    - marketing.advertising
+data_subjects:
+  allow:
+    - customer
+    - anonymous_user
+forbidden_pairs:
+  - categories:
+      - user.device.ip_address
+    uses:
+      - marketing.advertising
+    reason: Visitor IP addresses collected for abuse prevention must never be repurposed for advertising.
+systems:
+  closed: true
+  allow:
+    - repository
+interpretation:
+  owner: bip.thelin@gmail.com
+  decided_at: "2026-12-02"
+  expires_at: "2027-06-02"
+  rationale: >-
+    Closed-world privacy taxonomy for Demo-Repo-2 permitting only account contact, destination URL,
+    and operational device metadata while explicitly blocking special-category, financial, and
+    government-ID personal data.
+  refs:
+    - "src/db/schema.ts:1"
