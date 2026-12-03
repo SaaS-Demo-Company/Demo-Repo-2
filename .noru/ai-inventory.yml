@@ -87,7 +87,97 @@ ai_systems:
         Assistive classification only: deterministic denylists enforce hard blocks and AI flags
         escalate to human review; CI gates every PR on the eval suite.
 findings:
-  prohibited_practices: []
+  prohibited_practices:
+    - system: openai
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:90"
+        - "src/lib/link-safety.ts:117"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          The classifier scores a destination URL, never the person who submitted it, and its
+          verdict is not carried into any other context, so the screen ran and found nothing.
   transparency_obligations: []
-  role_and_risk: []
-  standards_alignment: []
+  role_and_risk:
+    - system: openai
+      role: deployer
+      role_article: Article 3(4)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:90"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          We call a general-purpose model through OpenAI's API under our own authority, which makes
+          us a deployer. URL abuse screening is not an Annex III use and no output reaches a
+          decision about a natural person, so no high-risk obligations attach.
+  standards_alignment:
+    - system: openai
+      scheme: iso_42001
+      value: AI system inventory and documented system information
+      reference: ISO/IEC 42001 Annex A, documentation of AI system information and resources.
+      status: suggested
+      refs:
+        - ".noru/ai-inventory.yml:1"
+        - "src/lib/link-safety.ts:25"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          This manifest is the inventory record: provider, model, purpose, data categories and
+          oversight are versioned with the code and re-checked on every pull request.
+    - system: openai
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:123"
+        - "src/lib/link-safety.ts:129"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          A REVIEW_REQUIRED answer never blocks or activates a link on its own; it sets
+          requiresHumanReview and the link waits for a reviewer.
+    - system: openai
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/link-safety.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          The eval suite runs in the required CI job, so a change that weakens the screen cannot
+          merge without failing it.
+    - system: openai
+      scheme: nist_ai_rmf
+      value: measure
+      status: suggested
+      refs:
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          CI-gated evals are the measurable part of this system's governance.
