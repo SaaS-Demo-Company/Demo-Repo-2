@@ -29,7 +29,7 @@ jobs:
       - name: Run Semgrep with the repository's rules
         shell: bash
         run: |
-          pip install --quiet semgrep==1.136.0
+          pip install --quiet "setuptools<81" semgrep==1.136.0
           mkdir -p .noru/.cache/findings
           # The full report, warnings included, is kept as a build artifact and is what the
           # findings-ingest manifest is written from. It is not uploaded to code scanning.
