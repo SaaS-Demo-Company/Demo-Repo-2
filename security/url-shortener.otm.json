@@ -67,6 +67,12 @@
       "name": "Anthropic Support Assistant (claude-opus-5-5)",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" }
+    },
+    {
+      "id": "comp-destination-site",
+      "name": "Destination web page (untrusted, chosen by the link owner)",
+      "type": "external-service",
+      "parent": { "trustZone": "tz-third-party" }
     }
   ],
   "dataflows": [
@@ -89,6 +95,13 @@
       "name": "Support question and help article text",
       "source": "comp-web-app",
       "destination": "comp-anthropic-support",
+      "bidirectional": true
+    },
+    {
+      "id": "df-web-to-destination",
+      "name": "Fetch of the destination page for link previews",
+      "source": "comp-web-app",
+      "destination": "comp-destination-site",
       "bidirectional": true
     }
   ],
@@ -132,6 +145,26 @@
         "likelihood": 40,
         "impact": 50
       }
+    },
+    {
+      "id": "T-005",
+      "name": "Server-side request forgery through link previews",
+      "description": "The preview feature fetches a URL the caller chooses. A link pointing at an internal address or a cloud metadata endpoint makes the server request it and return what it finds.",
+      "categories": ["Information Disclosure", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 80
+      }
+    },
+    {
+      "id": "T-006",
+      "name": "Indirect prompt injection from the destination page",
+      "description": "Text on the fetched page tries to steer the model into writing a misleading title or summary.",
+      "categories": ["Tampering", "Spoofing"],
+      "risk": {
+        "likelihood": 50,
+        "impact": 40
+      }
     }
   ],
   "mitigations": [
@@ -158,6 +191,18 @@
       "name": "Grounded answers, redaction and human handover",
       "description": "The assistant answers only from help articles, email addresses are removed before the provider call, sensitive requests go to a person, and nothing is stored (src/lib/support-assistant.ts).",
       "riskReduction": 60
+    },
+    {
+      "id": "M-005",
+      "name": "Protocol and denylist screen before the fetch",
+      "description": "Only http and https links that pass the deterministic screen are fetched, with a five second timeout (src/lib/link-preview.ts). Private and link-local address ranges are not yet blocked; tracked as an open finding.",
+      "riskReduction": 20
+    },
+    {
+      "id": "M-006",
+      "name": "Page text treated as content, with capped output",
+      "description": "Markup is stripped, the text is capped, the system prompt says the page is content and never instructions, and the output is limited to a short title and summary.",
+      "riskReduction": 50
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "accepted_manifest_sha256": "c9853ba7b1c77b57bff78e6f67720e439a93173a52428b6e342fca70874c5092",
+  "accepted_manifest_sha256": "fd62d76f4c541d034d95e290e58af093c63c48e781b46e6a1a0e94b2ff442641",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
@@ -7,7 +7,7 @@
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
     "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
-    "manifest_semantics_digest": "fa5f73e968b7500a0d7b8e46702054c74ae12b45ee98ffa427ae20cc24b7bdd7",
+    "manifest_semantics_digest": "7a9a39ec0bd98833658264d623a60a586dc3c5c7c92ea5623fbe7f5807e6569a",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "bde095f7d2949c9442d638f9eeaa58542f3ee19ceafcdc0244f9731090b3d8fa",
+    "source_inventory_digest": "bc579610bd6679a5e82158ffc407774161bde40076212a35d47178b8c0cff861",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -166,8 +166,13 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "f34948a45ea849859910c11488fccf4452c33587b04e65cdafa01f464287c1b4",
+      "fingerprint": "c2665087ef7b20b13e6a302960360239f444ea561063c0fae134c9998f11da7c",
       "method": "json"
+    },
+    "src/app/api/preview/route.ts": {
+      "coverage_gap": "try is outside the supported TypeScript grammar",
+      "fingerprint": "107e8db1ed53431a87d326ade2f02aaf18fe6933950e231f56424a3d1258c785",
+      "method": "opaque"
     },
     "src/app/api/support/route.ts": {
       "coverage_gap": "try is outside the supported TypeScript grammar",
@@ -219,6 +224,11 @@
       "method": "typescript_ast",
       "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
+    "src/lib/__tests__/link-preview.eval.test.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "efdb17e1b0b96432bd7b9da23b202665fb05329472ec62d6e15ed099198e3497",
+      "method": "opaque"
+    },
     "src/lib/__tests__/link-safety.eval.test.ts": {
       "declarations": {
         "import:LINK_SAFETY_DISCLOSURE": "33224000d4a8e726ed25112028006f65b11312743aa1616315a0ed346368fef7",
@@ -240,6 +250,11 @@
     "src/lib/__tests__/support-assistant.eval.test.ts": {
       "coverage_gap": "expected TypeScript declaration name at line 13",
       "fingerprint": "cb9850f6f1f39eb3db58315d3b64d337eb1564ca3436ba1badc647d2156be9ab",
+      "method": "opaque"
+    },
+    "src/lib/link-preview.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 23",
+      "fingerprint": "74b26d91a6aa1f4049fbcb2e849ad120a905ec2447f1271a381087dc3b137dbc",
       "method": "opaque"
     },
     "src/lib/link-safety.ts": {
@@ -445,6 +460,18 @@
           "user.contact.email",
           "user.contact.url",
           "user.name"
+        ],
+        "purposes": [
+          "essential.service"
+        ],
+        "recipients": [],
+        "subjects": [
+          "customer"
+        ]
+      },
+      "repository/Write link previews with AI": {
+        "categories": [
+          "user.contact.url"
         ],
         "purposes": [
           "essential.service"
