@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: 484a264571ea8b8062f0709282f34683b4f7b9bb0b54c470b4186af61b54d0c7
+  derived_digest: c81deb476e3e27d7dcfb82bef8544efb4e5ca7aae095d9c5d392857fdb1b4088
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -256,6 +256,65 @@ ai_systems:
         Assistive: the model drafts text for the person creating the link. It fetches a page that an
         outside party controls, so the page text is treated as content and never as instructions,
         and links the safety screen blocks are not fetched.
+  - key: click-bot-scorer
+    name: Click Bot Scorer
+    purpose: Separate automated traffic from human clicks so link analytics count people, not crawlers.
+    models:
+      - click-bot-scorer@2026.12.1
+    deployment: embedded_library
+    autonomy: supervised
+    human_oversight:
+      - type: post_hoc_audit
+        description: Clicks scored as bots are kept and listed with their score and the features that fired, so an analyst can check the split. Nothing is deleted or blocked.
+        refs:
+          - "src/lib/click-scoring.ts:88"
+          - "src/lib/click-scoring.ts:94"
+      - type: override_or_kill_switch
+        description: Setting CLICK_BOT_SCORING=off counts every click as human.
+        refs:
+          - "src/lib/click-scoring.ts:78"
+          - "src/lib/click-scoring.ts:79"
+    inputs:
+      description: IP address, user agent, referrer domain and the click rate from the same address in the last minute. Scored in process; nothing is sent to a provider.
+      data_categories:
+        - user.device.ip_address
+        - user.device.cookie_id
+        - user.behavior
+      refs:
+        - "src/lib/click-scoring.ts:25"
+    outputs:
+      description: A score from 0 to 1, a bot or human label at a fixed threshold, and the features that contributed.
+      refs:
+        - "src/lib/click-scoring.ts:42"
+    evals:
+      ci_gated: true
+      suites:
+        - name: click-bot-scorer-eval
+          path: src/lib/__tests__/click-scoring.eval.test.ts
+          measures:
+            - browser clicks score as human
+            - scripted traffic scores as bot with reasons
+            - a missing referrer or cloud address alone does not flag a person
+            - the off switch counts everything as human
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.device.ip_address
+      - user.device.cookie_id
+      - user.behavior
+    refs:
+      - "src/lib/click-scoring.ts:1"
+      - "src/lib/click-scoring.ts:42"
+      - "src/lib/click-scoring.ts:73"
+      - "src/lib/models/click-bot-scorer.json:3"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        A small logistic regression model whose weights are committed in the repository and run in
+        process. Supervised: it changes which clicks are counted in analytics without a person
+        approving each one, but flagged clicks are kept for audit and one setting turns it off.
 findings:
   prohibited_practices:
     - system: link-safety-classifier
@@ -302,6 +361,22 @@ findings:
         rationale: >-
           The model is asked for a neutral description of a page. It is not asked to persuade, and the
           summary is capped at 160 characters, so the screen ran and found nothing.
+    - system: click-bot-scorer
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/click-scoring.ts:42"
+        - "src/lib/click-scoring.ts:73"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model scores a single click, not a person. The score is not stored against an account,
+          is not carried into any other context and has no effect on the visitor, who is redirected
+          either way. The screen ran and found nothing.
   transparency_obligations:
     - system: support-assistant
       trigger: direct_human_interaction
@@ -416,6 +491,25 @@ findings:
           We built the preview feature on a general-purpose model and offer it under our own name.
           Describing a web page is not an Annex III use. The date is when the Article 50 duty that
           does apply took effect; suggested for counsel.
+    - system: click-bot-scorer
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/click-scoring.ts:42"
+        - "src/lib/models/click-bot-scorer.json:4"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We trained and ship this model ourselves, so we are its provider. Counting traffic is not an
+          Annex III use and the model builds no profile of an individual. It does process IP addresses
+          and user agents, which is covered in the privacy data map. Suggested for counsel.
   standards_alignment:
     - system: link-safety-classifier
       scheme: iso_42001
@@ -519,3 +613,33 @@ findings:
         rationale: >-
           The eval suite runs in the required CI job and covers what reaches the model and which links
           are never fetched.
+    - system: click-bot-scorer
+      scheme: iso_42001
+      value: Documentation of AI system data and model provenance
+      reference: ISO/IEC 42001 Annex A, data for AI systems and AI system documentation.
+      status: suggested
+      refs:
+        - "src/lib/models/click-bot-scorer.json:3"
+        - "src/lib/models/click-bot-scorer.json:5"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model file records its version, kind, threshold and where its training labels came from,
+          and it changes only through a reviewed pull request.
+    - system: click-bot-scorer
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/click-scoring.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job, including the case that a person is not flagged
+          for a missing referrer or a cloud address alone.

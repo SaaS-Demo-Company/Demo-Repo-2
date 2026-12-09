@@ -108,7 +108,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, and abuse rate-limiting.
+    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, bot traffic scoring, and abuse rate-limiting.
     system_type: Application
     dataset_references:
       - src_db
@@ -195,6 +195,27 @@ system:
             is on file yet, which is recorded in the AI inventory.
           refs:
             - "src/lib/link-preview.ts:37"
+      - name: Separate bot traffic from human clicks
+        data_use: essential.fraud_detection
+        data_subjects:
+          - anonymous_user
+        data_categories:
+          - user.device.ip_address
+          - user.device.cookie_id
+          - user.behavior
+        refs:
+          - "src/lib/click-scoring.ts:25"
+          - "src/lib/click-scoring.ts:73"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            Click records already held for analytics are scored by a model that runs in process, to
+            keep crawler traffic out of the counts. No new data is collected, nothing is sent to a
+            provider, and the score is not stored against a person or used to block anyone.
+          refs:
+            - "src/lib/click-scoring.ts:42"
 evidence_dependencies:
   - id: schema-users-links-clicks
     path: src/db/schema.ts

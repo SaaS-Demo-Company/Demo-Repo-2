@@ -165,6 +165,16 @@
         "likelihood": 50,
         "impact": 40
       }
+    },
+    {
+      "id": "T-007",
+      "name": "Evasion or poisoning of the click bot scorer",
+      "description": "An operator of automated traffic imitates a browser to inflate click counts, or a change to the committed model weights shifts the threshold without review.",
+      "categories": ["Tampering", "Repudiation"],
+      "risk": {
+        "likelihood": 50,
+        "impact": 30
+      }
     }
   ],
   "mitigations": [
@@ -202,6 +212,12 @@
       "id": "M-006",
       "name": "Page text treated as content, with capped output",
       "description": "Markup is stripped, the text is capped, the system prompt says the page is content and never instructions, and the output is limited to a short title and summary.",
+      "riskReduction": 50
+    },
+    {
+      "id": "M-007",
+      "name": "Reviewed model file, audit list and off switch",
+      "description": "The model weights are a file in the repository and change only through a code-owner reviewed pull request, flagged clicks are kept with their reasons for audit, and CLICK_BOT_SCORING=off disables scoring (src/lib/click-scoring.ts).",
       "riskReduction": 50
     }
   ]
