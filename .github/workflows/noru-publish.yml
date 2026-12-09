@@ -83,7 +83,11 @@ jobs:
           NORU_SOURCE_SLUG: demo-repo-2
           NORU_SOURCE_NAME: Demo-Repo-2 URL Shortener
         run: |
-          TOKEN=$(python3 .noru-tools/scripts/ci_credential.py --trust-id="$NORU_TRUST_ID" --api-url="$NORU_API_BASE_URL")
+          # ci_credential is a library: resolve() exchanges the job's OIDC token for a
+          # 15-minute Noru token that carries only the scopes named here.
+          export NORU_API_URL="$NORU_API_BASE_URL"
+          TOKEN="$(python3 -c 'import sys; sys.path.insert(0, ".noru-tools/scripts"); import ci_credential; print(ci_credential.resolve(["read:organization", "read:datamaps", "write:datamaps"]).token)')"
+          echo "::add-mask::$TOKEN"
           NORU_API_KEY="$TOKEN" python3 .noru-tools/plugins/privacy-datamap/scripts/publish_datamap.py \
             .fides/datamap.yml \
             --publish \
