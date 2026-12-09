@@ -96,6 +96,16 @@
       "name": "Destination web page (untrusted, chosen by the link owner)",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" }
+    },
+    {
+      "id": "comp-legacy-export-stack",
+      "name": "Legacy export host and database (account being decommissioned)",
+      "type": "compute",
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:resource:aws_security_group.legacy_export_host", "signal:resource:aws_db_instance.legacy_exports"],
+      "threats": [
+        { "threat": "T-008", "state": "exposed", "mitigations": [] }
+      ]
     }
   ],
   "dataflows": [
@@ -197,6 +207,16 @@
       "risk": {
         "likelihood": 50,
         "impact": 30
+      }
+    },
+    {
+      "id": "T-008",
+      "name": "Exposed legacy export host and unencrypted export database",
+      "description": "The legacy account's export host accepts SSH from any address and its database is not encrypted at rest. An attacker who reaches the host, or a lost snapshot, exposes export files that contain customer email addresses.",
+      "categories": ["Information Disclosure", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 80
       }
     }
   ],

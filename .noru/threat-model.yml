@@ -18,17 +18,17 @@ version: 0.17.0
 piece: threat-model
 source:
   slug: SaaS-Demo-Company/Demo-Repo-2
-  commit_sha: eea793e28772babb87a305b2c6f1abcf6967a376
-  branch: ci/publish-to-noru
+  commit_sha: cad0fa1661d586f3592d9f2e055951825421e4b8
+  branch: chore/import-legacy-export-stack
   generated_by: threat-model@0.17.0
-  derived_digest: 05ec19a48086f9e10c6a29cece9765094b0cc624cb370f93d605eeb6fb7deb92
+  derived_digest: 11ac04d13fdb0a7ff806c85d23408762cf91cd00ac69e2f0650392dace9ccb8f
 models:
   - file: security/url-shortener.otm.json
     otm_version: 0.2.0
     project:
       id: demo-repo-2-url-shortener
       name: Demo-Repo-2 URL Shortener
-    digest: "sha256:8f18d57b512e415128fe849d5ebded6829743cf14952af72fb6945b416aa4d4c"
+    digest: "sha256:a2d419423c3136fff4f4e1d433c5693bdefe8f7514b98a62dfc931b6cacaef65"
 queue_snapshot:
   fetched_at: "2026-12-09T09:30:00Z"
   via:
@@ -293,4 +293,33 @@ risks:
       decided_at: 2026-12-09
       expires_at: 2027-03-09
       rationale: "The model weights change only through a code-owner reviewed pull request, flagged clicks are kept for audit and scoring can be switched off. The effect of evasion is an inflated click count."
+  - key: t-008.c5e6d28acb39
+    model: security/url-shortener.otm.json
+    target:
+      kind: component
+      id: comp-legacy-export-stack
+      name: "Legacy export host and database (account being decommissioned)"
+    threat:
+      id: T-008
+      name: Exposed legacy export host and unencrypted export database
+    otm:
+      state: exposed
+      likelihood: 60
+      impact: 80
+    mitigations: []
+    title: "Exposed legacy export host and unencrypted export database (Legacy export host and database (account being decommissioned))"
+    category: security
+    likelihood: possible
+    impact: major
+    status: identified
+    controls: []
+    observed_on: 2026-12-09
+    refs:
+      - "security/url-shortener.otm.json#/components/6/threats/0"
+      - "security/url-shortener.otm.json#/threats/7"
+    interpretation:
+      owner: sara.nystrom@compliance-co.example
+      decided_at: 2026-12-09
+      expires_at: 2027-03-09
+      rationale: "Open. The legacy export host accepts SSH from any address and its database is not encrypted at rest. Both are reported by the infrastructure scan. The treatment is to decommission the legacy account; until then the exposure stands and is not accepted."
 undeclared: []

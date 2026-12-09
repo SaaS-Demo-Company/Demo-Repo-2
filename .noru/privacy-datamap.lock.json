@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "252402426ae1266804406dcea86a756a06dda0e52d38b3187e661efbb1e8dcd6",
+    "source_inventory_digest": "740026299c97bdd8763ae94340dc183fb89c16b587292e39ca0feb0754fe9e7d",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -151,6 +151,10 @@
       "fingerprint": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
       "method": "opaque"
     },
+    "infra/legacy/main.tf": {
+      "fingerprint": "fe863f3841d5ee89a182bda913564d367d7fc723669cbdfe8a4978973c78766c",
+      "method": "text"
+    },
     "infra/main.tf": {
       "fingerprint": "53fabc4fcd43da77b27eab081c1a343a8cf60b594b6612502e5185227778a56c",
       "method": "text"
@@ -170,7 +174,7 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "47801f3a8ab3acabe4f55170783fd745d0f700524223b16eb6729e7c32064f47",
+      "fingerprint": "b3525cfc6d00b2b838f220a8ef58e0e80a19d1b9afb48b50fb7e3ff6a3fce339",
       "method": "json"
     },
     "src/app/api/preview/route.ts": {

@@ -20,10 +20,10 @@ version: 0.17.0
 piece: iac-scan
 source:
   slug: SaaS-Demo-Company/Demo-Repo-2
-  commit_sha: eea793e28772babb87a305b2c6f1abcf6967a376
-  branch: ci/publish-to-noru
+  commit_sha: cad0fa1661d586f3592d9f2e055951825421e4b8
+  branch: chore/import-legacy-export-stack
   generated_by: iac-scan@0.17.0
-  derived_digest: 4ba8c0bf71fcc3e7ca9eb653c67f6bd9fa5e812231e693848037751621e45a87
+  derived_digest: d8b24608cf982354e905268266461496cde4b815ceae3cc11820bfe5b00b56d3
 queue_snapshot:
   fetched_at: "2026-12-09T09:30:00Z"
   via:
@@ -35,6 +35,40 @@ queue_snapshot:
   assets: []
   risks: []
 findings:
+  - key: terraform-managed-database-storage-unencrypted.01be6e18c828
+    check: terraform-managed-database-storage-unencrypted
+    technology: terraform
+    severity: high
+    category: configuration
+    status: open
+    title: Managed database declares no encryption at rest
+    file: infra/legacy/main.tf
+    resource: aws_db_instance.legacy_exports
+    observed_on: 2026-12-09
+    refs:
+      - "infra/legacy/main.tf:55"
+    interpretation:
+      owner: sara.nystrom@compliance-co.example
+      decided_at: 2026-12-09
+      expires_at: 2027-02-07
+      rationale: "Real. The legacy export database was created without encryption at rest and still holds export files with customer email addresses. Encryption cannot be turned on in place; the plan is to delete the instance when the legacy account is decommissioned, not to migrate it."
+  - key: terraform-network-ingress-open-to-the-internet.aa3be6cb8949
+    check: terraform-network-ingress-open-to-the-internet
+    technology: terraform
+    severity: high
+    category: configuration
+    status: open
+    title: Network ingress rule accepts traffic from any address
+    file: infra/legacy/main.tf
+    resource: aws_security_group.legacy_export_host
+    observed_on: 2026-12-09
+    refs:
+      - "infra/legacy/main.tf:44"
+    interpretation:
+      owner: sara.nystrom@compliance-co.example
+      decided_at: 2026-12-09
+      expires_at: 2027-02-07
+      rationale: "Real. SSH on the legacy export host is reachable from any address. The host is only needed until the last export job is moved; until then the rule should be narrowed to the VPN range."
   - key: terraform-object-storage-no-server-side-encryption.b2cd011a26f7
     check: terraform-object-storage-no-server-side-encryption
     technology: terraform
