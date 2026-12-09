@@ -50,14 +50,16 @@ function isValidUrl(url: string): boolean {
 class UrlShortener {
   private urlToId: Map<string, number> = new Map();
   private idToUrl: Map<number, string> = new Map();
+  private idToExpiry: Map<number, number> = new Map();
   private counter: number = 1;
 
   /**
-   * Shorten a URL
+   * Shorten a URL with an optional expiration timestamp
    * @param longUrl - The original URL to shorten
+   * @param options - Optional expiration settings
    * @returns The short code for the URL
    */
-  shorten(longUrl: string): string {
+  shorten(longUrl: string, options?: { expiresAt?: Date }): string {
     // Normalize URL (add protocol if missing)
     let normalizedUrl = longUrl.trim();
     if (!normalizedUrl.match(/^https?:\/\//)) {
@@ -71,6 +73,9 @@ class UrlShortener {
     // Return existing short code if URL was already shortened
     if (this.urlToId.has(normalizedUrl)) {
       const existingId = this.urlToId.get(normalizedUrl)!;
+      if (options?.expiresAt) {
+        this.idToExpiry.set(existingId, options.expiresAt.getTime());
+      }
       return encodeBase62(existingId);
     }
 
@@ -78,18 +83,26 @@ class UrlShortener {
     const id = this.counter++;
     this.urlToId.set(normalizedUrl, id);
     this.idToUrl.set(id, normalizedUrl);
+    if (options?.expiresAt) {
+      this.idToExpiry.set(id, options.expiresAt.getTime());
+    }
 
     return encodeBase62(id);
   }
 
   /**
-   * Expand a short code back to the original URL
+   * Expand a short code back to the original URL, returning null if expired
    * @param shortCode - The short code to expand
+   * @param now - Optional reference time for expiration checks
    * @returns The original URL
    */
-  expand(shortCode: string): string | null {
+  expand(shortCode: string, now: Date = new Date()): string | null {
     try {
       const id = decodeBase62(shortCode);
+      const expiresAtMs = this.idToExpiry.get(id);
+      if (expiresAtMs !== undefined && now.getTime() >= expiresAtMs) {
+        return null;
+      }
       return this.idToUrl.get(id) || null;
     } catch {
       return null;
@@ -109,6 +122,7 @@ class UrlShortener {
   clear(): void {
     this.urlToId.clear();
     this.idToUrl.clear();
+    this.idToExpiry.clear();
     this.counter = 1;
   }
 }
