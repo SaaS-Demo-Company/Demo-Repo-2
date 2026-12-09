@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: 642e1cd7225fb9026dedc1efd258ac58663b6d6045556fe37fe9d0d826dbc5cd
+  derived_digest: 8c4cff6edf08d02a3997f67cab77d5b262d16e5971a0fcdf1551aa19c1ffcbf4
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -20,7 +20,7 @@ providers:
           url: https://openai.com/enterprise-privacy/
           retrieved_on: "2026-12-02"
         interpretation:
-          owner: bip.thelin@gmail.com
+          owner: johan.berg@compliance-co.example
           decided_at: "2026-12-02"
           expires_at: "2027-06-02"
           rationale: >-
@@ -28,7 +28,7 @@ providers:
             (never user emails or IP addresses) are transmitted for safety classification.
     refs:
       - "README.md:9"
-      - "package.json:16"
+      - "package.json:17"
       - "security/url-shortener.otm.json:60"
       - "security/url-shortener.otm.json:61"
       - "security/url-shortener.otm.json:75"
@@ -38,14 +38,56 @@ providers:
       - "src/lib/link-safety.ts:87"
       - "src/lib/link-safety.ts:88"
     interpretation:
-      owner: bip.thelin@gmail.com
+      owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
         OpenAI API is called exclusively from src/lib/link-safety.ts to screen destination URLs
         for phishing and malware indicators after deterministic rule checks.
+  - key: anthropic
+    vendor_name: Anthropic
+    category: software_as_a_service
+    endpoints:
+      - https://api.anthropic.com/v1
+    claims:
+      - kind: no_training
+        value: Inputs and outputs sent through the commercial API are not used to train models by default
+        source:
+          type: vendor_documentation
+          url: https://www.anthropic.com/legal/commercial-terms
+          retrieved_on: "2026-12-09"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            Read from the provider's commercial terms on the date shown. This is the provider's word,
+            not something we configured, and it is re-read when the claim expires.
+      - kind: zero_retention
+        value: Not arranged. The provider's standard retention applies to support questions.
+        source:
+          type: unverified
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            No zero-retention agreement is in place and nothing in the repository configures one, so
+            this is recorded as unverified rather than assumed. Questions have email addresses removed
+            before they are sent.
+    refs:
+      - "package.json:14"
+      - "src/lib/support-assistant.ts:3"
+      - "src/lib/support-assistant.ts:127"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        The Anthropic API is called only from src/lib/support-assistant.ts, to draft support answers
+        from the help articles.
 ai_systems:
-  - key: openai
+  - key: link-safety-classifier
     name: URL Link Safety Classifier
     purpose: Screen user-submitted destination URLs for phishing and malware indicators and escalate flagged links to human review.
     provider: openai
@@ -70,7 +112,7 @@ ai_systems:
       - user.contact.url
     refs:
       - "README.md:9"
-      - "package.json:16"
+      - "package.json:17"
       - "security/url-shortener.otm.json:60"
       - "security/url-shortener.otm.json:61"
       - "security/url-shortener.otm.json:75"
@@ -80,15 +122,76 @@ ai_systems:
       - "src/lib/link-safety.ts:87"
       - "src/lib/link-safety.ts:88"
     interpretation:
-      owner: bip.thelin@gmail.com
+      owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
         Assistive classification only: deterministic denylists enforce hard blocks and AI flags
         escalate to human review; CI gates every PR on the eval suite.
+  - key: support-assistant
+    name: Support Assistant
+    purpose: Answer visitors' support questions from the published help articles and hand the conversation to a person when the articles do not cover it or the visitor asks for one.
+    provider: anthropic
+    models:
+      - claude-opus-5-5
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_in_the_loop_editing
+        description: Requests for a person, and questions about deletion, refunds or legal matters, skip the model and go to the support team. The model's own "cannot answer" reply and provider refusals do the same.
+        refs:
+          - "src/lib/support-assistant.ts:87"
+          - "src/lib/support-assistant.ts:109"
+          - "src/lib/support-assistant.ts:153"
+    inputs:
+      description: The visitor's question with email addresses removed, and the text of up to two help articles.
+      data_categories:
+        - user.content.private
+      refs:
+        - "src/lib/support-assistant.ts:82"
+        - "src/lib/support-assistant.ts:127"
+    outputs:
+      description: A short answer shown in the chat with the articles it was drawn from. Nothing is stored.
+      refs:
+        - "src/app/support/support-chat.tsx:49"
+    retrieval:
+      - name: help-articles
+        kind: filesystem
+        data_categories:
+          - system.operations
+        refs:
+          - "src/lib/support-assistant.ts:40"
+          - "src/lib/support-assistant.ts:62"
+    evals:
+      ci_gated: true
+      suites:
+        - name: support-assistant-eval
+          path: src/lib/__tests__/support-assistant.eval.test.ts
+          measures:
+            - retrieval picks the right article
+            - handover to a person
+            - contact details removed before the provider call
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.content.private
+    refs:
+      - "package.json:14"
+      - "src/lib/support-assistant.ts:3"
+      - "src/lib/support-assistant.ts:5"
+      - "src/lib/support-assistant.ts:127"
+      - "src/app/api/support/route.ts:23"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Assistive: the answer is advice to the visitor and changes nothing in their account. The model
+        sees only help articles and the redacted question, and CI fails if retrieval, handover or
+        redaction regress.
 findings:
   prohibited_practices:
-    - system: openai
+    - system: link-safety-classifier
       practice: social_scoring
       article: Article 5(1)(c)
       determination: no_indication
@@ -103,9 +206,51 @@ findings:
         rationale: >-
           The classifier scores a destination URL, never the person who submitted it, and its
           verdict is not carried into any other context, so the screen ran and found nothing.
-  transparency_obligations: []
+    - system: support-assistant
+      practice: subliminal_or_manipulative_techniques
+      article: Article 5(1)(a)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:127"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The assistant answers from fixed help articles and is told to hand over when they do not
+          cover the question. It makes no offers and does not try to change what the visitor does, so
+          the screen ran and found nothing.
+  transparency_obligations:
+    - system: support-assistant
+      trigger: direct_human_interaction
+      article: Article 50(1)
+      required_action: inform_natural_person
+      applies_to_role: provider
+      disclosure:
+        state: present
+        mechanism: >-
+          The support page renders a fixed notice above the chat, before any question can be sent,
+          saying the visitor is chatting with an AI assistant. The text is exported from the same
+          module that calls the model, and AI-written answers carry their own label.
+        refs:
+          - "src/lib/support-assistant.ts:8"
+          - "src/app/support/page.tsx:13"
+          - "src/app/support/support-chat.tsx:51"
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:127"
+        - "src/app/api/support/route.ts:23"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Visitors type to the model and read its reply, so Article 50(1) applies. The notice is shown
+          before the first exchange, which is what Article 50(5) asks for. A string in the repository
+          does not prove how it renders on every client; re-check when the page is restyled.
   role_and_risk:
-    - system: openai
+    - system: link-safety-classifier
       role: deployer
       role_article: Article 3(4)
       tier: not_high_risk
@@ -123,8 +268,27 @@ findings:
           We call a general-purpose model through OpenAI's API under our own authority, which makes
           us a deployer. URL abuse screening is not an Annex III use and no output reaches a
           decision about a natural person, so no high-risk obligations attach.
+    - system: support-assistant
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:105"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We built this assistant on a general-purpose model and offer it under our own name, which
+          makes us its provider. Answering product questions is not an Annex III use and nothing it
+          says decides anything about a person. The date is when the Article 50 duty that does apply
+          took effect; suggested for counsel.
   standards_alignment:
-    - system: openai
+    - system: link-safety-classifier
       scheme: iso_42001
       value: AI system inventory and documented system information
       reference: ISO/IEC 42001 Annex A, documentation of AI system information and resources.
@@ -139,7 +303,7 @@ findings:
         rationale: >-
           This manifest is the inventory record: provider, model, purpose, data categories and
           oversight are versioned with the code and re-checked on every pull request.
-    - system: openai
+    - system: link-safety-classifier
       scheme: iso_42001
       value: Human oversight of AI system outputs
       reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
@@ -154,7 +318,7 @@ findings:
         rationale: >-
           A REVIEW_REQUIRED answer never blocks or activates a link on its own; it sets
           requiresHumanReview and the link waits for a reviewer.
-    - system: openai
+    - system: link-safety-classifier
       scheme: iso_42001
       value: Verification and validation of the AI system before release
       reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
@@ -169,7 +333,7 @@ findings:
         rationale: >-
           The eval suite runs in the required CI job, so a change that weakens the screen cannot
           merge without failing it.
-    - system: openai
+    - system: link-safety-classifier
       scheme: nist_ai_rmf
       value: measure
       status: suggested
@@ -181,3 +345,33 @@ findings:
         expires_at: "2027-06-03"
         rationale: >-
           CI-gated evals are the measurable part of this system's governance.
+    - system: support-assistant
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:87"
+        - "src/lib/support-assistant.ts:109"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Sensitive requests and anything the articles do not cover go to a person instead of the
+          model.
+    - system: support-assistant
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/support-assistant.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job, so a change that breaks retrieval, handover or
+          redaction cannot merge.
