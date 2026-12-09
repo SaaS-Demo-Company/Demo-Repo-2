@@ -9,6 +9,7 @@ A Next.js 16 + TypeScript + Drizzle ORM URL shortener demonstrating a complete, 
 - **AI Link Safety Screening**: OpenAI SDK (`src/lib/link-safety.ts`) with deterministic pre-screen, CI-gated eval suite (`src/lib/__tests__/link-safety.eval.test.ts`), and EU AI Act Art. 50 disclosure
 - **AI Support Assistant**: Anthropic SDK (`src/lib/support-assistant.ts`) answering from the help articles in `content/help/`, with email redaction, handover to a person, a CI-gated eval suite (`src/lib/__tests__/support-assistant.eval.test.ts`) and an EU AI Act Art. 50 notice on `/support`
 - **AI Link Previews**: OpenAI SDK (`src/lib/link-preview.ts`) drafting a title and summary from the destination page, with a CI-gated eval suite (`src/lib/__tests__/link-preview.eval.test.ts`). Two gaps are recorded as open: the EU AI Act Art. 50(2) machine-readable mark and private address ranges in the page fetch
+- **Click Bot Scoring**: a small model embedded in the app (`src/lib/click-scoring.ts`, weights in `src/lib/models/click-bot-scorer.json`) that keeps crawler traffic out of link analytics. No provider call; flagged clicks are kept for audit and `CLICK_BOT_SCORING=off` turns it off
 - **Container & IaC**: Hardened multi-stage `Dockerfile` (pinned Node 24 LTS Alpine, non-root user, healthcheck) and encrypted AWS Terraform configuration (`infra/main.tf`)
 - **Threat Model & Agent Config**: Open Threat Model (`security/url-shortener.otm.json`) and committed MCP configuration (`.mcp.json`)
 

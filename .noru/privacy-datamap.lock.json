@@ -1,5 +1,5 @@
 {
-  "accepted_manifest_sha256": "fd62d76f4c541d034d95e290e58af093c63c48e781b46e6a1a0e94b2ff442641",
+  "accepted_manifest_sha256": "007a228e3b95c41350082b8313b6bd3ebfe0d4cc2c2ba97cc454442d22d989e1",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
@@ -7,7 +7,7 @@
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
     "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
-    "manifest_semantics_digest": "7a9a39ec0bd98833658264d623a60a586dc3c5c7c92ea5623fbe7f5807e6569a",
+    "manifest_semantics_digest": "a5444489941a6858c859801b884120c2f92d2e470ddc9feb6581d7850e9f603b",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "bc579610bd6679a5e82158ffc407774161bde40076212a35d47178b8c0cff861",
+    "source_inventory_digest": "28ed3907974d1a3dbd743a6a3a598e289dd92170db1400d25a56b72d09045822",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -166,7 +166,7 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "c2665087ef7b20b13e6a302960360239f444ea561063c0fae134c9998f11da7c",
+      "fingerprint": "eeca667f1eda423b209f99a0ceb6ff234515bd6a7ac631adb2e7f47257a6585b",
       "method": "json"
     },
     "src/app/api/preview/route.ts": {
@@ -224,6 +224,22 @@
       "method": "typescript_ast",
       "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
+    "src/lib/__tests__/click-scoring.eval.test.ts": {
+      "declarations": {
+        "BROWSER": "e23aafd2fdf2362f418f16f9baa3a9269c1c4780d7f7cf86ca67ee66ec58fd0b",
+        "crawler": "08a6ac60fc9f8739d6c97f3961bea4d3fe6c1a300c5717e162cb9ba84d2c1227",
+        "human": "024d3d5fa9eb1cc15cd23fdc51a2bdf64f9fde12fd65f64c7c6f469fcd189201",
+        "import:ClickSignal": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244",
+        "import:describe": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:expect": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:it": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:scoreClick": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244",
+        "import:summariseClicks": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244"
+      },
+      "fingerprint": "84b35840f76df21426fde27d6b66960f91812497701c23abefd248d14f31fefe",
+      "method": "typescript_ast",
+      "module_fingerprint": "b20f6a949d6ad731edb623bdebd090bb55f9c63f3b11c4fe8d4a807bba5fd47b"
+    },
     "src/lib/__tests__/link-preview.eval.test.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
       "fingerprint": "efdb17e1b0b96432bd7b9da23b202665fb05329472ec62d6e15ed099198e3497",
@@ -252,6 +268,11 @@
       "fingerprint": "cb9850f6f1f39eb3db58315d3b64d337eb1564ca3436ba1badc647d2156be9ab",
       "method": "opaque"
     },
+    "src/lib/click-scoring.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "5dff5a822f561f3d3f41301a7dbb22eefa480c7e934d26b1dc5c8a90ee83b79a",
+      "method": "opaque"
+    },
     "src/lib/link-preview.ts": {
       "coverage_gap": "unsupported TypeScript token at line 23",
       "fingerprint": "74b26d91a6aa1f4049fbcb2e849ad120a905ec2447f1271a381087dc3b137dbc",
@@ -261,6 +282,10 @@
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
       "fingerprint": "10592289702554f61dac4fc500233620ce86b786bfd8d86165de43368ba28c00",
       "method": "opaque"
+    },
+    "src/lib/models/click-bot-scorer.json": {
+      "fingerprint": "84540425c5d54c7eebefde2630b6345e6563f446ded277ce302bad6ace37ecdb",
+      "method": "json"
     },
     "src/lib/shortener.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
@@ -467,6 +492,20 @@
         "recipients": [],
         "subjects": [
           "customer"
+        ]
+      },
+      "repository/Separate bot traffic from human clicks": {
+        "categories": [
+          "user.behavior",
+          "user.device.cookie_id",
+          "user.device.ip_address"
+        ],
+        "purposes": [
+          "analytics.reporting"
+        ],
+        "recipients": [],
+        "subjects": [
+          "anonymous_user"
         ]
       },
       "repository/Write link previews with AI": {

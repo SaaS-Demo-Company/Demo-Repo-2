@@ -1,0 +1,16 @@
+{
+  "name": "click-bot-scorer",
+  "version": "2026.12.1",
+  "kind": "logistic_regression",
+  "trained_on": "Labelled click sample from the analytics pilot, 2026-10. Labels came from manual review of flagged traffic.",
+  "threshold": 0.7,
+  "intercept": -3.1,
+  "weights": {
+    "ua_missing": 2.4,
+    "ua_automation_token": 3.6,
+    "ua_headless": 2.9,
+    "referrer_missing": 0.4,
+    "clicks_per_minute_over_30": 2.2,
+    "ip_datacenter_range": 1.3
+  }
+}
