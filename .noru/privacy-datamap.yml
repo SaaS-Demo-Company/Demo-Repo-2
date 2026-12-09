@@ -196,7 +196,7 @@ system:
           refs:
             - "src/lib/link-preview.ts:37"
       - name: Separate bot traffic from human clicks
-        data_use: essential.fraud_detection
+        data_use: analytics.reporting
         data_subjects:
           - anonymous_user
         data_categories:
