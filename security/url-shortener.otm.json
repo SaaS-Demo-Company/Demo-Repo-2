@@ -3,7 +3,7 @@
   "project": {
     "name": "Demo-Repo-2 URL Shortener",
     "id": "demo-repo-2-url-shortener",
-    "description": "Governed Next.js URL shortener with PostgreSQL storage and AI-assisted link safety screening"
+    "description": "Governed Next.js URL shortener with PostgreSQL storage, AI-assisted link safety screening and an AI support assistant"
   },
   "representations": [
     {
@@ -61,6 +61,12 @@
       "name": "OpenAI Link Safety Classifier (gpt-4o-mini)",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" }
+    },
+    {
+      "id": "comp-anthropic-support",
+      "name": "Anthropic Support Assistant (claude-opus-5-5)",
+      "type": "external-service",
+      "parent": { "trustZone": "tz-third-party" }
     }
   ],
   "dataflows": [
@@ -76,6 +82,13 @@
       "name": "Destination URL safety screening",
       "source": "comp-web-app",
       "destination": "comp-openai-safety",
+      "bidirectional": true
+    },
+    {
+      "id": "df-web-to-anthropic",
+      "name": "Support question and help article text",
+      "source": "comp-web-app",
+      "destination": "comp-anthropic-support",
       "bidirectional": true
     }
   ],
@@ -109,6 +122,16 @@
         "likelihood": 40,
         "impact": 60
       }
+    },
+    {
+      "id": "T-004",
+      "name": "Prompt injection or data leakage through the support assistant",
+      "description": "A visitor crafts a question to make the assistant ignore the help articles, or includes personal details that are then sent to the model provider.",
+      "categories": ["Tampering", "Information Disclosure"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 50
+      }
     }
   ],
   "mitigations": [
@@ -129,6 +152,12 @@
       "name": "Deterministic pre-screen and CI-gated safety eval suite",
       "description": "Deterministic rules run before model invocation and src/lib/__tests__/link-safety.eval.test.ts gates every PR.",
       "riskReduction": 50
+    },
+    {
+      "id": "M-004",
+      "name": "Grounded answers, redaction and human handover",
+      "description": "The assistant answers only from help articles, email addresses are removed before the provider call, sensitive requests go to a person, and nothing is stored (src/lib/support-assistant.ts).",
+      "riskReduction": 60
     }
   ]
 }

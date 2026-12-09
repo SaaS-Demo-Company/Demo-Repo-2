@@ -41,7 +41,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: "Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, and abuse rate-limiting."
+    description: "Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, and abuse rate-limiting."
     system_type: Application
     dataset_references:
       - src_db
@@ -62,4 +62,11 @@ system:
           - user.behavior
         data_use: essential.service.operations
         data_subjects:
+          - anonymous_user
+      - name: Answer support questions with the AI assistant
+        data_categories:
+          - user.content.private
+        data_use: essential.service.operations.support
+        data_subjects:
+          - customer
           - anonymous_user

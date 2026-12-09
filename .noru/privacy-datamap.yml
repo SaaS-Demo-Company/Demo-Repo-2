@@ -108,7 +108,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, and abuse rate-limiting.
+    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, and abuse rate-limiting.
     system_type: Application
     dataset_references:
       - src_db
@@ -155,6 +155,26 @@ system:
             rate-limiting, phishing abuse detection, and aggregate click volume metrics.
           refs:
             - "Dockerfile:1"
+      - name: Answer support questions with the AI assistant
+        data_use: essential.service.operations.support
+        data_subjects:
+          - customer
+          - anonymous_user
+        data_categories:
+          - user.content.private
+        refs:
+          - "src/lib/support-assistant.ts:127"
+          - "src/app/api/support/route.ts:23"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The visitor's question is sent to the model provider to draft an answer from the help
+            articles. Email addresses are removed first, the question is not stored or logged, and
+            requests about deletion, refunds or legal matters go to a person instead of the model.
+          refs:
+            - "src/lib/support-assistant.ts:82"
 evidence_dependencies:
   - id: schema-users-links-clicks
     path: src/db/schema.ts

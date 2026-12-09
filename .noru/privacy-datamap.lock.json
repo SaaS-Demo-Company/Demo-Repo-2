@@ -1,5 +1,5 @@
 {
-  "accepted_manifest_sha256": "9c3da9310f00cce02ff1c33cf887cafc51019839c25faeea06848bc50654de22",
+  "accepted_manifest_sha256": "c9853ba7b1c77b57bff78e6f67720e439a93173a52428b6e342fca70874c5092",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
@@ -7,7 +7,7 @@
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
     "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
-    "manifest_semantics_digest": "1559be91a68d8708bfad54f8491265a9faf7b3293b2fa6b84701ffea12f59dca",
+    "manifest_semantics_digest": "fa5f73e968b7500a0d7b8e46702054c74ae12b45ee98ffa427ae20cc24b7bdd7",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "02f8eb3da5f6e9a97f3c0806f91a2fc21f11baf090250cf699e4f61236beb845",
+    "source_inventory_digest": "bde095f7d2949c9442d638f9eeaa58542f3ee19ceafcdc0244f9731090b3d8fa",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -134,7 +134,7 @@
       "method": "text"
     },
     "bun.lock": {
-      "fingerprint": "929a3dfd5c0271a651558dc3d6479de2c6e741b00df70ab231038698ce0201f7",
+      "fingerprint": "e40a96229d899c9d0808f1b485a42da3e35cdefb83308f424d65ed32e3acb1f9",
       "method": "text"
     },
     "drizzle.config.ts": {
@@ -157,7 +157,7 @@
       "method": "opaque"
     },
     "package.json": {
-      "fingerprint": "409c52b0049ba75dc0a4f43a7fd96c74e5ce36a06299b48f9e990e5a8e2dc5d9",
+      "fingerprint": "ab260fcc7b8d0971fe7e1f7b433ade89ceb234303734d13d4156b845581adfbe",
       "method": "json"
     },
     "postcss.config.mjs": {
@@ -166,8 +166,13 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "2ccd761152b1a66bfb7412364b0fa9a1f59d62e4ac35cca3de2b51394a78fa8b",
+      "fingerprint": "f34948a45ea849859910c11488fccf4452c33587b04e65cdafa01f464287c1b4",
       "method": "json"
+    },
+    "src/app/api/support/route.ts": {
+      "coverage_gap": "try is outside the supported TypeScript grammar",
+      "fingerprint": "c27ff0203d7cd1b8785b453255a8f377d37d46d819c47e860346a406784dbf1f",
+      "method": "opaque"
     },
     "src/app/favicon.ico": {
       "coverage_gap": "'utf-8' codec can't decode byte 0x96 in position 50: invalid start byte",
@@ -186,6 +191,16 @@
     "src/app/page.tsx": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
       "fingerprint": "08b4c144931eb5da5dabce47fcdb1f656b06d491f97563e8b5ec85a0b8038202",
+      "method": "opaque"
+    },
+    "src/app/support/page.tsx": {
+      "coverage_gap": "unsupported TypeScript expression at line 6: <",
+      "fingerprint": "4fc2c326634f3f07ece420a2af516777d6d82dc477a2303b38f4e5d5c83610e9",
+      "method": "opaque"
+    },
+    "src/app/support/support-chat.tsx": {
+      "coverage_gap": "expected TypeScript declaration name at line 13",
+      "fingerprint": "b7d345f063ff744fa39dd0f13a899c22e38eafeadfe3dc8bae1d30fbf347a6eb",
       "method": "opaque"
     },
     "src/db/schema.ts": {
@@ -222,6 +237,11 @@
       "fingerprint": "b58eb0e152bc6312e10da1f9b2fcb8cdb6c0e3fd2bf1845a36e63ff78f3bcc58",
       "method": "opaque"
     },
+    "src/lib/__tests__/support-assistant.eval.test.ts": {
+      "coverage_gap": "expected TypeScript declaration name at line 13",
+      "fingerprint": "cb9850f6f1f39eb3db58315d3b64d337eb1564ca3436ba1badc647d2156be9ab",
+      "method": "opaque"
+    },
     "src/lib/link-safety.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
       "fingerprint": "10592289702554f61dac4fc500233620ce86b786bfd8d86165de43368ba28c00",
@@ -230,6 +250,11 @@
     "src/lib/shortener.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
       "fingerprint": "5f020da0cf8b3d4006173a7075122c1bb8c2ab3bdc4d14b43bee4f0754834de4",
+      "method": "opaque"
+    },
+    "src/lib/support-assistant.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 29",
+      "fingerprint": "8e48bf99e1f3cf991216680044f589e91413be59e033533f9d2955fa012659bf",
       "method": "opaque"
     },
     "tsconfig.json": {
@@ -399,6 +424,19 @@
         "recipients": [],
         "subjects": [
           "anonymous_user"
+        ]
+      },
+      "repository/Answer support questions with the AI assistant": {
+        "categories": [
+          "user.content.private"
+        ],
+        "purposes": [
+          "essential.service.operations.support"
+        ],
+        "recipients": [],
+        "subjects": [
+          "anonymous_user",
+          "customer"
         ]
       },
       "repository/Provide URL shortening and account management": {
