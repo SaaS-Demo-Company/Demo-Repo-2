@@ -22,7 +22,7 @@ const SUSPICIOUS_PATTERNS = [
   /free[-.]crypto/i,
 ];
 
-export const LINK_SAFETY_MODEL = "gpt-4o-mini";
+export const LINK_SAFETY_MODEL = "gpt-4.1-mini";
 export const LINK_SAFETY_DISCLOSURE =
   "Automated AI safety screening is used to classify destination URLs. Flagged URLs are queued for human review before activation.";
 
