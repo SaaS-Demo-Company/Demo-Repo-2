@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "59b38b2675e3b78e237c4bfe65be625d95d957b98952d01273e7040ee6264601",
+    "source_inventory_digest": "9e8ad07fe7b17664d86d6e87aea76fce69e7716442badfba933ac75f0103f6ac",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -106,11 +106,11 @@
       "method": "text"
     },
     ".github/workflows/noru-publish.yml": {
-      "fingerprint": "9199e0305ede0f961c3b3a9097ed83723ebb734d621967c88835b7a0bfd44209",
+      "fingerprint": "9c495c3be2d6f225acc13f89197f3077132e994b19ce560bf3fd318e37ef00d6",
       "method": "text"
     },
     ".github/workflows/security-scans.yml": {
-      "fingerprint": "99aea12646f1fa23edb160c5b93abdaca9d24065fafeee34851ebd2e936f9aff",
+      "fingerprint": "ac28ce0d69cd47ff8ffcf236e939fec407957b5739b1632cb2419d296b9ea0ad",
       "method": "text"
     },
     ".gitignore": {
@@ -123,6 +123,10 @@
     },
     ".nvmrc": {
       "fingerprint": "40d606d5925ec317ae800967320e31416c5a909bffa760d85730a00f91ffa720",
+      "method": "text"
+    },
+    ".semgrep/rules.yml": {
+      "fingerprint": "4de92dc511a52392fb284eb66a7578b805170d8918a067ff03723e08ff24376a",
       "method": "text"
     },
     "Dockerfile": {
@@ -166,7 +170,7 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "eeca667f1eda423b209f99a0ceb6ff234515bd6a7ac631adb2e7f47257a6585b",
+      "fingerprint": "47801f3a8ab3acabe4f55170783fd745d0f700524223b16eb6729e7c32064f47",
       "method": "json"
     },
     "src/app/api/preview/route.ts": {

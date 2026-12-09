@@ -1,0 +1,11 @@
+{
+  "inputs": [
+    {
+      "id": "semgrep",
+      "path": ".noru/.cache/findings/semgrep.sarif",
+      "format": "sarif",
+      "class": "code",
+      "reaches_forge_alert_store": false
+    }
+  ]
+}

@@ -8,6 +8,12 @@ pieces:
     required: true
   dev-agents:
     required: true
+  threat-model:
+    required: true
+  iac-scan:
+    required: true
+  findings-ingest:
+    required: true
 reviews:
   minimum_approvals: 1
   dismiss_stale_approvals: true
