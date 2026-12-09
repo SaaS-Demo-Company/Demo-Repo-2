@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: c81deb476e3e27d7dcfb82bef8544efb4e5ca7aae095d9c5d392857fdb1b4088
+  derived_digest: a740d3a29b0a1dc86d29d73e22fd9297fede2fb39e4359372fc8b75e6194535c
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -47,13 +47,16 @@ providers:
       - "src/lib/link-safety.ts:99"
       - "src/lib/link-preview.ts:1"
       - "src/lib/link-preview.ts:74"
+      - "src/lib/auto-moderation.ts:1"
+      - "src/lib/auto-moderation.ts:90"
     interpretation:
       owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
         The OpenAI API is called from src/lib/link-safety.ts, to screen destination URLs, and from
-        src/lib/link-preview.ts, to write link previews from the text of the destination page.
+        src/lib/link-preview.ts, to write link previews from the text of the destination page, and
+        from src/lib/auto-moderation.ts, to recommend an action on reported links.
   - key: anthropic
     vendor_name: Anthropic
     category: software_as_a_service
@@ -315,6 +318,72 @@ ai_systems:
         A small logistic regression model whose weights are committed in the repository and run in
         process. Supervised: it changes which clicks are counted in analytics without a person
         approving each one, but flagged clicks are kept for audit and one setting turns it off.
+  - key: abuse-auto-moderation
+    name: Abuse Report Moderation
+    purpose: Recommend whether a reported short link should be disabled, from the text of its destination page, for a reviewer to decide.
+    provider: openai
+    models:
+      - gpt-4.1
+    deployment: hosted_api
+    autonomy: supervised
+    human_oversight:
+      - type: human_approval_gate
+        description: The model only drafts a proposal with status pending_review. A link is disabled only when a named reviewer decides, and the reviewer can go against the recommendation.
+        refs:
+          - "src/lib/auto-moderation.ts:115"
+          - "src/lib/auto-moderation.ts:123"
+          - "src/lib/auto-moderation.ts:128"
+      - type: override_or_kill_switch
+        description: Setting AUTO_MODERATION=off skips the model and sends every report straight to a reviewer.
+        refs:
+          - "src/lib/auto-moderation.ts:77"
+          - "src/lib/auto-moderation.ts:78"
+    inputs:
+      description: The report category and up to 6,000 characters of the destination page. The reporter's identity is not part of the report and is never sent.
+      data_categories:
+        - user.contact.url
+      refs:
+        - "src/lib/auto-moderation.ts:102"
+    outputs:
+      description: A recommendation to disable or keep the link, with one sentence of reason, waiting for review.
+      refs:
+        - "src/lib/auto-moderation.ts:115"
+    retrieval:
+      - name: reported-destination-page
+        kind: web
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/auto-moderation.ts:42"
+          - "src/lib/auto-moderation.ts:48"
+    evals:
+      ci_gated: true
+      suites:
+        - name: abuse-auto-moderation-eval
+          path: src/lib/__tests__/auto-moderation.eval.test.ts
+          measures:
+            - nothing is disabled without a reviewer
+            - a reviewer can overrule the model
+            - internal and blocked destinations are never fetched
+            - the off switch skips the model
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.contact.url
+    refs:
+      - "src/lib/auto-moderation.ts:1"
+      - "src/lib/auto-moderation.ts:4"
+      - "src/lib/auto-moderation.ts:72"
+      - "src/lib/auto-moderation.ts:90"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Supervised with an approval gate: taking a customer's link down affects them directly, so
+        the model recommends and a person decides. This replaces the autonomous version proposed
+        earlier, which disabled links on the model's word and sent the reporter's email address to
+        the provider.
 findings:
   prohibited_practices:
     - system: link-safety-classifier
@@ -377,6 +446,22 @@ findings:
           The model scores a single click, not a person. The score is not stored against an account,
           is not carried into any other context and has no effect on the visitor, who is redirected
           either way. The screen ran and found nothing.
+    - system: abuse-auto-moderation
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:72"
+        - "src/lib/auto-moderation.ts:102"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model assesses one page for one report. It keeps no score for the link owner or the
+          reporter and its recommendation is not carried into any other decision about them. The
+          screen ran and found nothing.
   transparency_obligations:
     - system: support-assistant
       trigger: direct_human_interaction
@@ -510,6 +595,26 @@ findings:
           We trained and ship this model ourselves, so we are its provider. Counting traffic is not an
           Annex III use and the model builds no profile of an individual. It does process IP addresses
           and user agents, which is covered in the privacy data map. Suggested for counsel.
+    - system: abuse-auto-moderation
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:72"
+        - "src/lib/auto-moderation.ts:123"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Moderating links on our own service is not an Annex III use, and a person makes the
+          decision that affects the customer. Disabling a link is still a decision with consequences
+          for them, so the approval gate is treated as a requirement, not a convenience. Suggested
+          for counsel.
   standards_alignment:
     - system: link-safety-classifier
       scheme: iso_42001
@@ -643,3 +748,33 @@ findings:
         rationale: >-
           The eval suite runs in the required CI job, including the case that a person is not flagged
           for a missing referrer or a cloud address alone.
+    - system: abuse-auto-moderation
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:123"
+        - "src/lib/auto-moderation.ts:128"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          No code path disables a link without a named reviewer, and the eval suite fails if one
+          appears.
+    - system: abuse-auto-moderation
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/auto-moderation.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job and covers the approval gate, the fetch
+          restriction and the off switch.

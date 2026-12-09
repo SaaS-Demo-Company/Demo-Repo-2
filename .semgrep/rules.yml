@@ -1,0 +1,37 @@
+rules:
+  - id: dynamic-code-execution
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Code is built from a string and executed. Use a parser or a fixed set of operations instead.
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+      category: security
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  - id: unsanitised-html-injection
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: HTML is written into the page without sanitising it first.
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+      category: security
+    pattern: <$EL ... dangerouslySetInnerHTML={...} ... />
+
+  - id: unrestricted-server-side-fetch
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: The server requests a URL that is not a fixed string. Check the destination against an allowlist or block private address ranges before fetching.
+    metadata:
+      cwe: "CWE-918: Server-Side Request Forgery (SSRF)"
+      category: security
+    paths:
+      include:
+        - src/lib
+        - src/app/api
+      exclude:
+        - "**/__tests__/**"
+    patterns:
+      - pattern: fetch($URL, ...)
+      - pattern-not: fetch("...", ...)

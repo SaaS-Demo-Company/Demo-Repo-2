@@ -108,7 +108,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, bot traffic scoring, and abuse rate-limiting.
+    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, bot traffic scoring, AI-assisted abuse moderation, and abuse rate-limiting.
     system_type: Application
     dataset_references:
       - src_db
@@ -216,6 +216,25 @@ system:
             provider, and the score is not stored against a person or used to block anyone.
           refs:
             - "src/lib/click-scoring.ts:42"
+      - name: Recommend action on reported links with AI
+        data_use: essential.service
+        data_subjects:
+          - customer
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/auto-moderation.ts:90"
+          - "src/lib/auto-moderation.ts:123"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The destination page of a reported link is sent to the model provider for a
+            recommendation that a reviewer then decides on. The reporter's identity is not part of
+            the report and is never sent, and nothing is stored by this code.
+          refs:
+            - "src/lib/auto-moderation.ts:102"
 evidence_dependencies:
   - id: schema-users-links-clicks
     path: src/db/schema.ts

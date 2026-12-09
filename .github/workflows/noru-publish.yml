@@ -50,6 +50,30 @@ jobs:
           steps: all
           trust-id: ${{ vars.NORU_TRUST_ID }}
           summary: "true"
+      - name: Publish threat model risks to Noru via OIDC
+        if: steps.trust.outputs.configured == 'true'
+        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        with:
+          piece: threat-model
+          steps: all
+          trust-id: ${{ vars.NORU_TRUST_ID }}
+          summary: "true"
+      - name: Publish infrastructure findings to Noru via OIDC
+        if: steps.trust.outputs.configured == 'true'
+        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        with:
+          piece: iac-scan
+          steps: all
+          trust-id: ${{ vars.NORU_TRUST_ID }}
+          summary: "true"
+      - name: Publish Semgrep findings to Noru via OIDC
+        if: steps.trust.outputs.configured == 'true'
+        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        with:
+          piece: findings-ingest
+          steps: all
+          trust-id: ${{ vars.NORU_TRUST_ID }}
+          summary: "true"
       - name: Publish Fideslang data map to Noru via OIDC
         if: steps.trust.outputs.configured == 'true'
         shell: bash

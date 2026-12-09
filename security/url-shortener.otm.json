@@ -42,37 +42,71 @@
       "id": "comp-web-app",
       "name": "Next.js URL Shortener Web App",
       "type": "web-application",
-      "parent": { "trustZone": "tz-app" }
+      "parent": { "trustZone": "tz-app" },
+      "tags": ["signal:system:repository"],
+      "threats": [
+        { "threat": "T-001", "state": "mitigated", "mitigations": [{ "mitigation": "M-001", "state": "implemented" }] },
+        { "threat": "T-005", "state": "exposed", "mitigations": [{ "mitigation": "M-005", "state": "implemented" }] },
+        { "threat": "T-007", "state": "mitigated", "mitigations": [{ "mitigation": "M-007", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-postgres",
       "name": "PostgreSQL Shortener Database (users, short_links, click_events)",
       "type": "rds",
-      "parent": { "trustZone": "tz-data" }
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:dataset:src_db"],
+      "threats": [
+        { "threat": "T-002", "state": "mitigated", "mitigations": [{ "mitigation": "M-002", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-s3-exports",
       "name": "Encrypted Audit Exports S3 Bucket",
       "type": "s3",
-      "parent": { "trustZone": "tz-data" }
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:resource:aws_s3_bucket.audit_exports"],
+      "threats": [
+        { "threat": "T-002", "state": "mitigated", "mitigations": [{ "mitigation": "M-002", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-openai-safety",
-      "name": "OpenAI Link Safety Classifier (gpt-4o-mini)",
+      "name": "OpenAI API for link safety, link previews and abuse moderation",
       "type": "external-service",
-      "parent": { "trustZone": "tz-third-party" }
+      "parent": { "trustZone": "tz-third-party" },
+      "tags": ["signal:provider:openai"],
+      "threats": [
+        { "threat": "T-003", "state": "mitigated", "mitigations": [{ "mitigation": "M-003", "state": "implemented" }] },
+        { "threat": "T-006", "state": "mitigated", "mitigations": [{ "mitigation": "M-006", "state": "implemented" }] },
+        { "threat": "T-009", "state": "mitigated", "mitigations": [{ "mitigation": "M-009", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-anthropic-support",
       "name": "Anthropic Support Assistant (claude-opus-5-5)",
       "type": "external-service",
-      "parent": { "trustZone": "tz-third-party" }
+      "parent": { "trustZone": "tz-third-party" },
+      "tags": ["signal:provider:anthropic"],
+      "threats": [
+        { "threat": "T-004", "state": "mitigated", "mitigations": [{ "mitigation": "M-004", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-destination-site",
       "name": "Destination web page (untrusted, chosen by the link owner)",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" }
+    },
+    {
+      "id": "comp-legacy-export-stack",
+      "name": "Legacy export host and database (account being decommissioned)",
+      "type": "compute",
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:resource:aws_security_group.legacy_export_host", "signal:resource:aws_db_instance.legacy_exports"],
+      "threats": [
+        { "threat": "T-008", "state": "exposed", "mitigations": [] }
+      ]
     }
   ],
   "dataflows": [
@@ -175,6 +209,26 @@
         "likelihood": 50,
         "impact": 30
       }
+    },
+    {
+      "id": "T-008",
+      "name": "Exposed legacy export host and unencrypted export database",
+      "description": "The legacy account's export host accepts SSH from any address and its database is not encrypted at rest. An attacker who reaches the host, or a lost snapshot, exposes export files that contain customer email addresses.",
+      "categories": ["Information Disclosure", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 80
+      }
+    },
+    {
+      "id": "T-009",
+      "name": "Wrongful takedown of a customer's link by AI moderation",
+      "description": "The moderation model misjudges a legitimate page, or page text steers it, and a customer's link is disabled without cause.",
+      "categories": ["Denial of Service", "Tampering"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 60
+      }
     }
   ],
   "mitigations": [
@@ -219,6 +273,12 @@
       "name": "Reviewed model file, audit list and off switch",
       "description": "The model weights are a file in the repository and change only through a code-owner reviewed pull request, flagged clicks are kept with their reasons for audit, and CLICK_BOT_SCORING=off disables scoring (src/lib/click-scoring.ts).",
       "riskReduction": 50
+    },
+    {
+      "id": "M-009",
+      "name": "Reviewer approval gate and off switch for moderation",
+      "description": "The model only drafts a proposal; a named reviewer decides and can overrule it, internal destinations are never fetched, the reporter's identity is not sent, and AUTO_MODERATION=off skips the model (src/lib/auto-moderation.ts).",
+      "riskReduction": 70
     }
   ]
 }

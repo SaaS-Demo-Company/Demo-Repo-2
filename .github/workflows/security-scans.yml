@@ -14,21 +14,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
       - name: Run OSV-Scanner against lockfile
         shell: bash
         run: |
           OSV_VERSION="2.3.5"
+          mkdir -p .noru/.cache/findings
           curl -fsSL "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64" -o /tmp/osv-scanner
           chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan --lockfile=bun.lock --format json --output .noru/.cache/findings/osv-scanner.json || [ $? -eq 1 ]
           /tmp/osv-scanner scan --lockfile=bun.lock
-      - name: Run static security checks on source
+      - name: Run Semgrep with the repository's rules
         shell: bash
         run: |
-          if grep -rnE "\beval\s*\(|new Function\s*\(|dangerouslySetInnerHTML" src/ --exclude-dir=__tests__; then
-            echo "::error::Unsafe dynamic execution or HTML injection sink detected in src/"
-            exit 1
-          fi
-          echo "Static security sink check passed."
+          pip install --quiet "setuptools<81" semgrep==1.136.0
+          mkdir -p .noru/.cache/findings
+          # The full report, warnings included, is kept as a build artifact and is what the
+          # findings-ingest manifest is written from. It is not uploaded to code scanning.
+          semgrep scan --config .semgrep/rules.yml --metrics=off --sarif --output .noru/.cache/findings/semgrep.sarif src
+          # Only error-severity rules block the build.
+          semgrep scan --config .semgrep/rules.yml --metrics=off --severity ERROR --error src
+      - name: Keep the scanner reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scanner-reports
+          path: .noru/.cache/findings/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
 
   dependency-review:
     name: Dependency Review
