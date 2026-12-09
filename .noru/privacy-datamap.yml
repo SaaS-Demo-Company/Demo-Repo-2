@@ -108,7 +108,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, and abuse rate-limiting.
+    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, and abuse rate-limiting.
     system_type: Application
     dataset_references:
       - src_db
@@ -175,6 +175,26 @@ system:
             requests about deletion, refunds or legal matters go to a person instead of the model.
           refs:
             - "src/lib/support-assistant.ts:82"
+      - name: Write link previews with AI
+        data_use: essential.service
+        data_subjects:
+          - customer
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/link-preview.ts:74"
+          - "src/app/api/preview/route.ts:15"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The destination URL a customer submits is fetched and the page's readable text is sent
+            to the model provider to draft a title and summary. The page belongs to a third party
+            and may itself contain personal data; no data processing agreement with the provider
+            is on file yet, which is recorded in the AI inventory.
+          refs:
+            - "src/lib/link-preview.ts:37"
 evidence_dependencies:
   - id: schema-users-links-clicks
     path: src/db/schema.ts
