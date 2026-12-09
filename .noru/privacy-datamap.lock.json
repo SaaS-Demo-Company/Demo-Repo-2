@@ -1,13 +1,13 @@
 {
-  "accepted_manifest_sha256": "d4dd0c6793fdc2ede863fbcc3995db8a3a87437704c2d8cba230bdf5483bc1e7",
+  "accepted_manifest_sha256": "2fb2be24389628af1b7dee4040470d82cb7e1929b39b0c4e2516db44fbe8dde6",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
     "gap_evidence": {},
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
-    "inventory_digest": "809f0d13d1141f238084b2230da411446c116480dd0515d13835d2970a1a0380",
-    "manifest_semantics_digest": "22524e62e56f425d981ac023646d306fc22479723bab96cbd0bcdafe64fc1d4e",
+    "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
+    "manifest_semantics_digest": "b6a31a44771210601ac711091d3b7ef62063d77ad50ecbe184ed5979451fc997",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,8 +18,8 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "f28ed38c76912ed29d3eccb5b688d556f86f722c75844e883480cb0952272e6c",
-    "structural_digest": "d34be01aed5e7c2b73baa8cd453a3a663ed42a6d5f299d907d5103b4d99bc998",
+    "source_inventory_digest": "2ab713f4ba55d266c011f27a67e4f9364be332331fcb1c07607f358d6ae38436",
+    "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
     "uncertainty_history": [],
@@ -28,15 +28,15 @@
   "collections": {
     "src_db/click_events": {
       "refs": [
-        "src/db/schema.ts:31"
+        "src/db/schema.ts:32"
       ],
-      "semantic_digest": "8ac4611797d2bb1298a5901eb12d29c994be3510e5447def298cd365e0966f11"
+      "semantic_digest": "eceef8f3c40d1458059d997b8794a474ad1ff916ad92a413d733c06267f61575"
     },
     "src_db/short_links": {
       "refs": [
         "src/db/schema.ts:20"
       ],
-      "semantic_digest": "ae55f284f85ba332d63d65738761cf75ccae98cbdfc1ce8658a8aa6dc6bb720f"
+      "semantic_digest": "a76615bf1996801e5ec317419488aedfe033dd32573b5f4bd307a7dd4aa4bbcc"
     },
     "src_db/users": {
       "refs": [
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "schema-users-links-clicks": {
-      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "fingerprint": "ff5fdde3a397125840596f1a65ff2bc0e8fefab55bf06297ead0e19823be6b59",
       "method": "typescript_ast",
       "normalizer": "typescript_ast:v2",
       "path": "src/db/schema.ts",
@@ -106,11 +106,11 @@
       "method": "text"
     },
     ".github/workflows/noru-publish.yml": {
-      "fingerprint": "9199e0305ede0f961c3b3a9097ed83723ebb734d621967c88835b7a0bfd44209",
+      "fingerprint": "9c495c3be2d6f225acc13f89197f3077132e994b19ce560bf3fd318e37ef00d6",
       "method": "text"
     },
     ".github/workflows/security-scans.yml": {
-      "fingerprint": "99aea12646f1fa23edb160c5b93abdaca9d24065fafeee34851ebd2e936f9aff",
+      "fingerprint": "aec32c16cd3afd507248fef7540d949f2977e7615f94861f99770fd64b3189b2",
       "method": "text"
     },
     ".gitignore": {
@@ -125,6 +125,10 @@
       "fingerprint": "40d606d5925ec317ae800967320e31416c5a909bffa760d85730a00f91ffa720",
       "method": "text"
     },
+    ".semgrep/rules.yml": {
+      "fingerprint": "4de92dc511a52392fb284eb66a7578b805170d8918a067ff03723e08ff24376a",
+      "method": "text"
+    },
     "Dockerfile": {
       "fingerprint": "82391f0a572000fa7695c2dcf92847516d9f283bbcff687055571568609dc3cf",
       "method": "text"
@@ -134,7 +138,7 @@
       "method": "text"
     },
     "bun.lock": {
-      "fingerprint": "929a3dfd5c0271a651558dc3d6479de2c6e741b00df70ab231038698ce0201f7",
+      "fingerprint": "e40a96229d899c9d0808f1b485a42da3e35cdefb83308f424d65ed32e3acb1f9",
       "method": "text"
     },
     "drizzle.config.ts": {
@@ -147,6 +151,10 @@
       "fingerprint": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
       "method": "opaque"
     },
+    "infra/legacy/main.tf": {
+      "fingerprint": "fe863f3841d5ee89a182bda913564d367d7fc723669cbdfe8a4978973c78766c",
+      "method": "text"
+    },
     "infra/main.tf": {
       "fingerprint": "53fabc4fcd43da77b27eab081c1a343a8cf60b594b6612502e5185227778a56c",
       "method": "text"
@@ -157,7 +165,7 @@
       "method": "opaque"
     },
     "package.json": {
-      "fingerprint": "409c52b0049ba75dc0a4f43a7fd96c74e5ce36a06299b48f9e990e5a8e2dc5d9",
+      "fingerprint": "ab260fcc7b8d0971fe7e1f7b433ade89ceb234303734d13d4156b845581adfbe",
       "method": "json"
     },
     "postcss.config.mjs": {
@@ -166,8 +174,18 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "cdd2bdab2bc9f9a6f47d552fa121fa8012610a38dc246336838484872f588695",
+      "fingerprint": "fa80c9bc4dcc2c8d63441f4f60621a83f65508855256fa90417d24734df5aa63",
       "method": "json"
+    },
+    "src/app/api/preview/route.ts": {
+      "coverage_gap": "try is outside the supported TypeScript grammar",
+      "fingerprint": "107e8db1ed53431a87d326ade2f02aaf18fe6933950e231f56424a3d1258c785",
+      "method": "opaque"
+    },
+    "src/app/api/support/route.ts": {
+      "coverage_gap": "try is outside the supported TypeScript grammar",
+      "fingerprint": "c27ff0203d7cd1b8785b453255a8f377d37d46d819c47e860346a406784dbf1f",
+      "method": "opaque"
     },
     "src/app/favicon.ico": {
       "coverage_gap": "'utf-8' codec can't decode byte 0x96 in position 50: invalid start byte",
@@ -188,21 +206,57 @@
       "fingerprint": "08b4c144931eb5da5dabce47fcdb1f656b06d491f97563e8b5ec85a0b8038202",
       "method": "opaque"
     },
+    "src/app/support/page.tsx": {
+      "coverage_gap": "unsupported TypeScript expression at line 6: <",
+      "fingerprint": "4fc2c326634f3f07ece420a2af516777d6d82dc477a2303b38f4e5d5c83610e9",
+      "method": "opaque"
+    },
+    "src/app/support/support-chat.tsx": {
+      "coverage_gap": "expected TypeScript declaration name at line 13",
+      "fingerprint": "b7d345f063ff744fa39dd0f13a899c22e38eafeadfe3dc8bae1d30fbf347a6eb",
+      "method": "opaque"
+    },
     "src/db/schema.ts": {
       "declarations": {
-        "clickEvents": "afbf8b45b20c21e3f9bb8fe582fbec95506db61b73ca1132dac759fdd98fdc05",
+        "clickEvents": "1c5aeba531d3a97f850ef11f7f2e44bf27f8b731f05a77201bcbaebc4b2520b1",
         "import:boolean": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:integer": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:pgTable": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:serial": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:text": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
         "import:timestamp": "bac1f14c8ab8cbaafb2de67f78eb8db6e629e74def72f99e7491578e3f2735f9",
-        "shortLinks": "002ed95a282fefaac16faa6db6dd5046126f68d3c49b1354d8943f11b47b92e0",
+        "shortLinks": "3075e2515d184d0ec72c66121c22e059495ea0d36195d3680b930b55c0a7717a",
         "users": "27e6203afd0a6893e2f2277559529138d40afdf958d67ad14ba5b5d498c732c4"
       },
-      "fingerprint": "540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd",
+      "fingerprint": "ff5fdde3a397125840596f1a65ff2bc0e8fefab55bf06297ead0e19823be6b59",
       "method": "typescript_ast",
       "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "src/lib/__tests__/auto-moderation.eval.test.ts": {
+      "coverage_gap": "for is outside the supported TypeScript grammar",
+      "fingerprint": "4d0e80e237a03a6486c739f6b4c8581dd4bae55e6567fb5ecba0b9d3826c4d3d",
+      "method": "opaque"
+    },
+    "src/lib/__tests__/click-scoring.eval.test.ts": {
+      "declarations": {
+        "BROWSER": "e23aafd2fdf2362f418f16f9baa3a9269c1c4780d7f7cf86ca67ee66ec58fd0b",
+        "crawler": "08a6ac60fc9f8739d6c97f3961bea4d3fe6c1a300c5717e162cb9ba84d2c1227",
+        "human": "024d3d5fa9eb1cc15cd23fdc51a2bdf64f9fde12fd65f64c7c6f469fcd189201",
+        "import:ClickSignal": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244",
+        "import:describe": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:expect": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:it": "f65ca4787409e1e1d3e9a4e55ceba556b0277e88e4471ced8ca7269cc72ba891",
+        "import:scoreClick": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244",
+        "import:summariseClicks": "0ac07c282689ca49fb8a9e89f56992a03e3ef336c189c84327ab2526e6ecb244"
+      },
+      "fingerprint": "84b35840f76df21426fde27d6b66960f91812497701c23abefd248d14f31fefe",
+      "method": "typescript_ast",
+      "module_fingerprint": "b20f6a949d6ad731edb623bdebd090bb55f9c63f3b11c4fe8d4a807bba5fd47b"
+    },
+    "src/lib/__tests__/link-preview.eval.test.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "efdb17e1b0b96432bd7b9da23b202665fb05329472ec62d6e15ed099198e3497",
+      "method": "opaque"
     },
     "src/lib/__tests__/link-safety.eval.test.ts": {
       "declarations": {
@@ -219,7 +273,27 @@
     },
     "src/lib/__tests__/shortener.test.ts": {
       "coverage_gap": "for is outside the supported TypeScript grammar",
-      "fingerprint": "9424f931cba4190c5f7bc1099eeb1af80ff6fdbcbdd090883b025969aa5d4703",
+      "fingerprint": "b58eb0e152bc6312e10da1f9b2fcb8cdb6c0e3fd2bf1845a36e63ff78f3bcc58",
+      "method": "opaque"
+    },
+    "src/lib/__tests__/support-assistant.eval.test.ts": {
+      "coverage_gap": "expected TypeScript declaration name at line 13",
+      "fingerprint": "cb9850f6f1f39eb3db58315d3b64d337eb1564ca3436ba1badc647d2156be9ab",
+      "method": "opaque"
+    },
+    "src/lib/auto-moderation.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 39",
+      "fingerprint": "7a68cb430ee6e64469e7de58843fed62bd1c6111c2395b444c51e67e8b7fa19e",
+      "method": "opaque"
+    },
+    "src/lib/click-scoring.ts": {
+      "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
+      "fingerprint": "5dff5a822f561f3d3f41301a7dbb22eefa480c7e934d26b1dc5c8a90ee83b79a",
+      "method": "opaque"
+    },
+    "src/lib/link-preview.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 23",
+      "fingerprint": "74b26d91a6aa1f4049fbcb2e849ad120a905ec2447f1271a381087dc3b137dbc",
       "method": "opaque"
     },
     "src/lib/link-safety.ts": {
@@ -227,9 +301,18 @@
       "fingerprint": "10592289702554f61dac4fc500233620ce86b786bfd8d86165de43368ba28c00",
       "method": "opaque"
     },
+    "src/lib/models/click-bot-scorer.json": {
+      "fingerprint": "84540425c5d54c7eebefde2630b6345e6563f446ded277ce302bad6ace37ecdb",
+      "method": "json"
+    },
     "src/lib/shortener.ts": {
       "coverage_gap": "interpolated templates are outside the supported TypeScript grammar",
-      "fingerprint": "c7c60322e4c538a5d53cb6aa93e017574d42ef5b7c0717ac6fdfc56308be3113",
+      "fingerprint": "5f020da0cf8b3d4006173a7075122c1bb8c2ab3bdc4d14b43bee4f0754834de4",
+      "method": "opaque"
+    },
+    "src/lib/support-assistant.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 29",
+      "fingerprint": "8e48bf99e1f3cf991216680044f589e91413be59e033533f9d2955fa012659bf",
       "method": "opaque"
     },
     "tsconfig.json": {
@@ -241,7 +324,7 @@
     "src_db/click_events/clicked_at": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:38"
+        "src/db/schema.ts:40"
       ],
       "semantic_digest": "877d8afaecf3ba219399cc7232ca119723db0a3584b81b0ad07fc3963792206f",
       "shape": "timestamp(\"clicked_at\",{withTimezone:true}).defaultNow().notNull()"
@@ -249,7 +332,7 @@
     "src_db/click_events/id": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:32"
+        "src/db/schema.ts:33"
       ],
       "semantic_digest": "bcf1c1cc529bc682841fb9ecb7c8c6b31f2187fc59f0e936b0d0a974f4230873",
       "shape": "serial(\"id\").primaryKey()"
@@ -257,15 +340,23 @@
     "src_db/click_events/ip_address": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:36"
+        "src/db/schema.ts:37"
       ],
       "semantic_digest": "cb7efdcc0171519071e40558c6d6cde87affdb64a11b871551b6a5d813c90c77",
       "shape": "text(\"ip_address\").notNull()"
     },
+    "src_db/click_events/referrer_domain": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:39"
+      ],
+      "semantic_digest": "e876f00f8d4e2189a8800daad75ccbc51be9ff55360f675149a0ac7f3d15de07",
+      "shape": "text(\"referrer_domain\")"
+    },
     "src_db/click_events/short_link_id": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:33"
+        "src/db/schema.ts:34"
       ],
       "semantic_digest": "b6d22e1dc4af99779291434eaa4a352ebc765811b8c6194863f4d0baa9f556f5",
       "shape": "integer(\"short_link_id\").notNull().references(()=> shortLinks.id)"
@@ -273,7 +364,7 @@
     "src_db/click_events/user_agent": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:37"
+        "src/db/schema.ts:38"
       ],
       "semantic_digest": "6e29e8e7a56cea3b5d98b3d68f1232487c1ccbe74e52bfeb703767a825bbf901",
       "shape": "text(\"user_agent\")"
@@ -281,10 +372,18 @@
     "src_db/short_links/created_at": {
       "kind": "field",
       "refs": [
-        "src/db/schema.ts:26"
+        "src/db/schema.ts:27"
       ],
       "semantic_digest": "82b619631fcab2f196f374c9fb0aaec97e977a85964a84f8ecc883ec8fe935e9",
       "shape": "timestamp(\"created_at\",{withTimezone:true}).defaultNow().notNull()"
+    },
+    "src_db/short_links/expires_at": {
+      "kind": "field",
+      "refs": [
+        "src/db/schema.ts:26"
+      ],
+      "semantic_digest": "f20c5ee54ef62bbcaaa099005d06c3f7b3042b416ed45607ad367d757859a2d9",
+      "shape": "timestamp(\"expires_at\",{withTimezone:true})"
     },
     "src_db/short_links/id": {
       "kind": "field",
@@ -373,6 +472,7 @@
     "activities": {
       "repository/Abuse prevention and click telemetry": {
         "categories": [
+          "user.behavior",
           "user.device.cookie_id",
           "user.device.ip_address"
         ],
@@ -384,12 +484,63 @@
           "anonymous_user"
         ]
       },
+      "repository/Answer support questions with the AI assistant": {
+        "categories": [
+          "user.content.private"
+        ],
+        "purposes": [
+          "essential.service.operations.support"
+        ],
+        "recipients": [],
+        "subjects": [
+          "anonymous_user",
+          "customer"
+        ]
+      },
       "repository/Provide URL shortening and account management": {
         "categories": [
           "user.authorization.credentials",
           "user.contact.email",
           "user.contact.url",
           "user.name"
+        ],
+        "purposes": [
+          "essential.service"
+        ],
+        "recipients": [],
+        "subjects": [
+          "customer"
+        ]
+      },
+      "repository/Recommend action on reported links with AI": {
+        "categories": [
+          "user.contact.url"
+        ],
+        "purposes": [
+          "essential.service"
+        ],
+        "recipients": [],
+        "subjects": [
+          "customer"
+        ]
+      },
+      "repository/Separate bot traffic from human clicks": {
+        "categories": [
+          "user.behavior",
+          "user.device.cookie_id",
+          "user.device.ip_address"
+        ],
+        "purposes": [
+          "analytics.reporting"
+        ],
+        "recipients": [],
+        "subjects": [
+          "anonymous_user"
+        ]
+      },
+      "repository/Write link previews with AI": {
+        "categories": [
+          "user.contact.url"
         ],
         "purposes": [
           "essential.service"
@@ -409,6 +560,9 @@
       "src_db/click_events/ip_address": [
         "user.device.ip_address"
       ],
+      "src_db/click_events/referrer_domain": [
+        "user.behavior"
+      ],
       "src_db/click_events/user_agent": [
         "user.device.cookie_id"
       ],
@@ -427,7 +581,7 @@
     }
   },
   "source": {
-    "derived_digest": "9f8bb454cce745530a05cfb187b95bea5feeacded4361c20bd15782906a82f03",
+    "derived_digest": "67929b03ab074f9d829a143d4b110f200ae245f7857263176a6a4b071ed0ba60",
     "slug": "SaaS-Demo-Company/Demo-Repo-2"
   },
   "system_flows": {},

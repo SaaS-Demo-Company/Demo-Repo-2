@@ -3,7 +3,7 @@
   "project": {
     "name": "Demo-Repo-2 URL Shortener",
     "id": "demo-repo-2-url-shortener",
-    "description": "Governed Next.js URL shortener with PostgreSQL storage and AI-assisted link safety screening"
+    "description": "Governed Next.js URL shortener with PostgreSQL storage, AI-assisted link safety screening and an AI support assistant"
   },
   "representations": [
     {
@@ -42,25 +42,71 @@
       "id": "comp-web-app",
       "name": "Next.js URL Shortener Web App",
       "type": "web-application",
-      "parent": { "trustZone": "tz-app" }
+      "parent": { "trustZone": "tz-app" },
+      "tags": ["signal:system:repository"],
+      "threats": [
+        { "threat": "T-001", "state": "mitigated", "mitigations": [{ "mitigation": "M-001", "state": "implemented" }] },
+        { "threat": "T-005", "state": "exposed", "mitigations": [{ "mitigation": "M-005", "state": "implemented" }] },
+        { "threat": "T-007", "state": "mitigated", "mitigations": [{ "mitigation": "M-007", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-postgres",
       "name": "PostgreSQL Shortener Database (users, short_links, click_events)",
       "type": "rds",
-      "parent": { "trustZone": "tz-data" }
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:dataset:src_db"],
+      "threats": [
+        { "threat": "T-002", "state": "mitigated", "mitigations": [{ "mitigation": "M-002", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-s3-exports",
       "name": "Encrypted Audit Exports S3 Bucket",
       "type": "s3",
-      "parent": { "trustZone": "tz-data" }
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:resource:aws_s3_bucket.audit_exports"],
+      "threats": [
+        { "threat": "T-002", "state": "mitigated", "mitigations": [{ "mitigation": "M-002", "state": "implemented" }] }
+      ]
     },
     {
       "id": "comp-openai-safety",
-      "name": "OpenAI Link Safety Classifier (gpt-4o-mini)",
+      "name": "OpenAI API for link safety, link previews and abuse moderation",
+      "type": "external-service",
+      "parent": { "trustZone": "tz-third-party" },
+      "tags": ["signal:provider:openai"],
+      "threats": [
+        { "threat": "T-003", "state": "mitigated", "mitigations": [{ "mitigation": "M-003", "state": "implemented" }] },
+        { "threat": "T-006", "state": "mitigated", "mitigations": [{ "mitigation": "M-006", "state": "implemented" }] },
+        { "threat": "T-009", "state": "mitigated", "mitigations": [{ "mitigation": "M-009", "state": "implemented" }] }
+      ]
+    },
+    {
+      "id": "comp-anthropic-support",
+      "name": "Anthropic Support Assistant (claude-opus-5-5)",
+      "type": "external-service",
+      "parent": { "trustZone": "tz-third-party" },
+      "tags": ["signal:provider:anthropic"],
+      "threats": [
+        { "threat": "T-004", "state": "mitigated", "mitigations": [{ "mitigation": "M-004", "state": "implemented" }] }
+      ]
+    },
+    {
+      "id": "comp-destination-site",
+      "name": "Destination web page (untrusted, chosen by the link owner)",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" }
+    },
+    {
+      "id": "comp-legacy-export-stack",
+      "name": "Legacy export host and database (account being decommissioned)",
+      "type": "compute",
+      "parent": { "trustZone": "tz-data" },
+      "tags": ["signal:resource:aws_security_group.legacy_export_host", "signal:resource:aws_db_instance.legacy_exports"],
+      "threats": [
+        { "threat": "T-008", "state": "exposed", "mitigations": [] }
+      ]
     }
   ],
   "dataflows": [
@@ -76,6 +122,20 @@
       "name": "Destination URL safety screening",
       "source": "comp-web-app",
       "destination": "comp-openai-safety",
+      "bidirectional": true
+    },
+    {
+      "id": "df-web-to-anthropic",
+      "name": "Support question and help article text",
+      "source": "comp-web-app",
+      "destination": "comp-anthropic-support",
+      "bidirectional": true
+    },
+    {
+      "id": "df-web-to-destination",
+      "name": "Fetch of the destination page for link previews",
+      "source": "comp-web-app",
+      "destination": "comp-destination-site",
       "bidirectional": true
     }
   ],
@@ -109,13 +169,73 @@
         "likelihood": 40,
         "impact": 60
       }
+    },
+    {
+      "id": "T-004",
+      "name": "Prompt injection or data leakage through the support assistant",
+      "description": "A visitor crafts a question to make the assistant ignore the help articles, or includes personal details that are then sent to the model provider.",
+      "categories": ["Tampering", "Information Disclosure"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 50
+      }
+    },
+    {
+      "id": "T-005",
+      "name": "Server-side request forgery through link previews",
+      "description": "The preview feature fetches a URL the caller chooses. A link pointing at an internal address or a cloud metadata endpoint makes the server request it and return what it finds.",
+      "categories": ["Information Disclosure", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 80
+      }
+    },
+    {
+      "id": "T-006",
+      "name": "Indirect prompt injection from the destination page",
+      "description": "Text on the fetched page tries to steer the model into writing a misleading title or summary.",
+      "categories": ["Tampering", "Spoofing"],
+      "risk": {
+        "likelihood": 50,
+        "impact": 40
+      }
+    },
+    {
+      "id": "T-007",
+      "name": "Evasion or poisoning of the click bot scorer",
+      "description": "An operator of automated traffic imitates a browser to inflate click counts, or a change to the committed model weights shifts the threshold without review.",
+      "categories": ["Tampering", "Repudiation"],
+      "risk": {
+        "likelihood": 50,
+        "impact": 30
+      }
+    },
+    {
+      "id": "T-008",
+      "name": "Exposed legacy export host and unencrypted export database",
+      "description": "The legacy account's export host accepts SSH from any address and its database is not encrypted at rest. An attacker who reaches the host, or a lost snapshot, exposes export files that contain customer email addresses.",
+      "categories": ["Information Disclosure", "Elevation of Privilege"],
+      "risk": {
+        "likelihood": 60,
+        "impact": 80
+      }
+    },
+    {
+      "id": "T-009",
+      "name": "Wrongful takedown of a customer's link by AI moderation",
+      "description": "The moderation model misjudges a legitimate page, or page text steers it, and a customer's link is disabled without cause.",
+      "categories": ["Denial of Service", "Tampering"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 60
+      }
     }
   ],
   "mitigations": [
     {
       "id": "M-001",
-      "name": "Deterministic URL protocol/denylist screen plus AI review escalation",
-      "description": "Enforce http/https-only validation, host denylist, and human review for flagged links (src/lib/link-safety.ts).",
+      "name": "Deterministic URL protocol/denylist screen, optional link expiration, and AI review escalation",
+      "description": "Enforce http/https-only validation, host denylist, optional link TTL expiration (src/lib/shortener.ts), and human review for flagged links (src/lib/link-safety.ts).",
       "riskReduction": 60
     },
     {
@@ -129,6 +249,36 @@
       "name": "Deterministic pre-screen and CI-gated safety eval suite",
       "description": "Deterministic rules run before model invocation and src/lib/__tests__/link-safety.eval.test.ts gates every PR.",
       "riskReduction": 50
+    },
+    {
+      "id": "M-004",
+      "name": "Grounded answers, redaction and human handover",
+      "description": "The assistant answers only from help articles, email addresses are removed before the provider call, sensitive requests go to a person, and nothing is stored (src/lib/support-assistant.ts).",
+      "riskReduction": 60
+    },
+    {
+      "id": "M-005",
+      "name": "Protocol and denylist screen before the fetch",
+      "description": "Only http and https links that pass the deterministic screen are fetched, with a five second timeout (src/lib/link-preview.ts). Private and link-local address ranges are not yet blocked; tracked as an open finding.",
+      "riskReduction": 20
+    },
+    {
+      "id": "M-006",
+      "name": "Page text treated as content, with capped output",
+      "description": "Markup is stripped, the text is capped, the system prompt says the page is content and never instructions, and the output is limited to a short title and summary.",
+      "riskReduction": 50
+    },
+    {
+      "id": "M-007",
+      "name": "Reviewed model file, audit list and off switch",
+      "description": "The model weights are a file in the repository and change only through a code-owner reviewed pull request, flagged clicks are kept with their reasons for audit, and CLICK_BOT_SCORING=off disables scoring (src/lib/click-scoring.ts).",
+      "riskReduction": 50
+    },
+    {
+      "id": "M-009",
+      "name": "Reviewer approval gate and off switch for moderation",
+      "description": "The model only drafts a proposal; a named reviewer decides and can overrule it, internal destinations are never fetched, the reporter's identity is not sent, and AUTO_MODERATION=off skips the model (src/lib/auto-moderation.ts).",
+      "riskReduction": 70
     }
   ]
 }

@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: 061e0aaa7b73b63fb5773dbd919936535a15065a93dab72e9c446668606235af
+  derived_digest: a740d3a29b0a1dc86d29d73e22fd9297fede2fb39e4359372fc8b75e6194535c
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -20,32 +20,87 @@ providers:
           url: https://openai.com/enterprise-privacy/
           retrieved_on: "2026-12-02"
         interpretation:
-          owner: bip.thelin@gmail.com
+          owner: johan.berg@compliance-co.example
           decided_at: "2026-12-02"
           expires_at: "2027-06-02"
           rationale: >-
             Verified against OpenAI enterprise API privacy documentation; only destination URLs
             (never user emails or IP addresses) are transmitted for safety classification.
+      - kind: dpa
+        value: Not signed. The link preview pilot started on the provider's standard API terms.
+        source:
+          type: unverified
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            No data processing agreement with the provider is on file, so this is recorded as unverified
+            rather than assumed. Link previews send third-party page text, which can contain personal
+            data, so the agreement is needed before the pilot is widened.
     refs:
       - "README.md:9"
-      - "package.json:16"
+      - "package.json:17"
       - "security/url-shortener.otm.json:60"
       - "security/url-shortener.otm.json:61"
-      - "security/url-shortener.otm.json:75"
-      - "security/url-shortener.otm.json:78"
       - "src/lib/link-safety.ts:1"
-      - "src/lib/link-safety.ts:31"
-      - "src/lib/link-safety.ts:87"
-      - "src/lib/link-safety.ts:88"
+      - "src/lib/link-safety.ts:99"
+      - "src/lib/link-preview.ts:1"
+      - "src/lib/link-preview.ts:74"
+      - "src/lib/auto-moderation.ts:1"
+      - "src/lib/auto-moderation.ts:90"
     interpretation:
-      owner: bip.thelin@gmail.com
+      owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
-        OpenAI API is called exclusively from src/lib/link-safety.ts to screen destination URLs
-        for phishing and malware indicators after deterministic rule checks.
+        The OpenAI API is called from src/lib/link-safety.ts, to screen destination URLs, and from
+        src/lib/link-preview.ts, to write link previews from the text of the destination page, and
+        from src/lib/auto-moderation.ts, to recommend an action on reported links.
+  - key: anthropic
+    vendor_name: Anthropic
+    category: software_as_a_service
+    endpoints:
+      - https://api.anthropic.com/v1
+    claims:
+      - kind: no_training
+        value: Inputs and outputs sent through the commercial API are not used to train models by default
+        source:
+          type: vendor_documentation
+          url: https://www.anthropic.com/legal/commercial-terms
+          retrieved_on: "2026-12-09"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            Read from the provider's commercial terms on the date shown. This is the provider's word,
+            not something we configured, and it is re-read when the claim expires.
+      - kind: zero_retention
+        value: Not arranged. The provider's standard retention applies to support questions.
+        source:
+          type: unverified
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            No zero-retention agreement is in place and nothing in the repository configures one, so
+            this is recorded as unverified rather than assumed. Questions have email addresses removed
+            before they are sent.
+    refs:
+      - "package.json:14"
+      - "src/lib/support-assistant.ts:3"
+      - "src/lib/support-assistant.ts:127"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        The Anthropic API is called only from src/lib/support-assistant.ts, to draft support answers
+        from the help articles.
 ai_systems:
-  - key: openai
+  - key: link-safety-classifier
     name: URL Link Safety Classifier
     purpose: Screen user-submitted destination URLs for phishing and malware indicators and escalate flagged links to human review.
     provider: openai
@@ -70,7 +125,7 @@ ai_systems:
       - user.contact.url
     refs:
       - "README.md:9"
-      - "package.json:16"
+      - "package.json:17"
       - "security/url-shortener.otm.json:60"
       - "security/url-shortener.otm.json:61"
       - "security/url-shortener.otm.json:75"
@@ -80,14 +135,646 @@ ai_systems:
       - "src/lib/link-safety.ts:87"
       - "src/lib/link-safety.ts:88"
     interpretation:
-      owner: bip.thelin@gmail.com
+      owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
         Assistive classification only: deterministic denylists enforce hard blocks and AI flags
         escalate to human review; CI gates every PR on the eval suite.
+  - key: support-assistant
+    name: Support Assistant
+    purpose: Answer visitors' support questions from the published help articles and hand the conversation to a person when the articles do not cover it or the visitor asks for one.
+    provider: anthropic
+    models:
+      - claude-opus-5-5
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_in_the_loop_editing
+        description: Requests for a person, and questions about deletion, refunds or legal matters, skip the model and go to the support team. The model's own "cannot answer" reply and provider refusals do the same.
+        refs:
+          - "src/lib/support-assistant.ts:87"
+          - "src/lib/support-assistant.ts:109"
+          - "src/lib/support-assistant.ts:153"
+    inputs:
+      description: The visitor's question with email addresses removed, and the text of up to two help articles.
+      data_categories:
+        - user.content.private
+      refs:
+        - "src/lib/support-assistant.ts:82"
+        - "src/lib/support-assistant.ts:127"
+    outputs:
+      description: A short answer shown in the chat with the articles it was drawn from. Nothing is stored.
+      refs:
+        - "src/app/support/support-chat.tsx:49"
+    retrieval:
+      - name: help-articles
+        kind: filesystem
+        data_categories:
+          - system.operations
+        refs:
+          - "src/lib/support-assistant.ts:40"
+          - "src/lib/support-assistant.ts:62"
+    evals:
+      ci_gated: true
+      suites:
+        - name: support-assistant-eval
+          path: src/lib/__tests__/support-assistant.eval.test.ts
+          measures:
+            - retrieval picks the right article
+            - handover to a person
+            - contact details removed before the provider call
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.content.private
+    refs:
+      - "package.json:14"
+      - "src/lib/support-assistant.ts:3"
+      - "src/lib/support-assistant.ts:5"
+      - "src/lib/support-assistant.ts:127"
+      - "src/app/api/support/route.ts:23"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Assistive: the answer is advice to the visitor and changes nothing in their account. The model
+        sees only help articles and the redacted question, and CI fails if retrieval, handover or
+        redaction regress.
+  - key: link-preview-generator
+    name: Link Preview Generator
+    purpose: Write the title and summary shown when a short link is shared, from the text of the destination page.
+    provider: openai
+    models:
+      - gpt-4o-mini
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_in_the_loop_editing
+        description: The preview is returned to the person creating the link as a draft. This code does not store or publish it.
+        refs:
+          - "src/app/api/preview/route.ts:15"
+    inputs:
+      description: Up to 4,000 characters of readable text from the destination page, with scripts, styles and markup removed. The page belongs to a third party and is not controlled by us.
+      data_categories:
+        - user.contact.url
+      refs:
+        - "src/lib/link-preview.ts:21"
+        - "src/lib/link-preview.ts:84"
+    outputs:
+      description: A title of at most 60 characters and a summary of at most 160, with a flag saying whether the model wrote them.
+      refs:
+        - "src/lib/link-preview.ts:97"
+    retrieval:
+      - name: destination-page
+        kind: web
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/link-preview.ts:37"
+    evals:
+      ci_gated: true
+      suites:
+        - name: link-preview-eval
+          path: src/lib/__tests__/link-preview.eval.test.ts
+          measures:
+            - only readable text reaches the model
+            - page text is capped
+            - blocked links are never fetched
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.contact.url
+    refs:
+      - "src/lib/link-preview.ts:1"
+      - "src/lib/link-preview.ts:4"
+      - "src/lib/link-preview.ts:74"
+      - "src/app/api/preview/route.ts:15"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Assistive: the model drafts text for the person creating the link. It fetches a page that an
+        outside party controls, so the page text is treated as content and never as instructions,
+        and links the safety screen blocks are not fetched.
+  - key: click-bot-scorer
+    name: Click Bot Scorer
+    purpose: Separate automated traffic from human clicks so link analytics count people, not crawlers.
+    models:
+      - click-bot-scorer@2026.12.1
+    deployment: embedded_library
+    autonomy: supervised
+    human_oversight:
+      - type: post_hoc_audit
+        description: Clicks scored as bots are kept and listed with their score and the features that fired, so an analyst can check the split. Nothing is deleted or blocked.
+        refs:
+          - "src/lib/click-scoring.ts:88"
+          - "src/lib/click-scoring.ts:94"
+      - type: override_or_kill_switch
+        description: Setting CLICK_BOT_SCORING=off counts every click as human.
+        refs:
+          - "src/lib/click-scoring.ts:78"
+          - "src/lib/click-scoring.ts:79"
+    inputs:
+      description: IP address, user agent, referrer domain and the click rate from the same address in the last minute. Scored in process; nothing is sent to a provider.
+      data_categories:
+        - user.device.ip_address
+        - user.device.cookie_id
+        - user.behavior
+      refs:
+        - "src/lib/click-scoring.ts:25"
+    outputs:
+      description: A score from 0 to 1, a bot or human label at a fixed threshold, and the features that contributed.
+      refs:
+        - "src/lib/click-scoring.ts:42"
+    evals:
+      ci_gated: true
+      suites:
+        - name: click-bot-scorer-eval
+          path: src/lib/__tests__/click-scoring.eval.test.ts
+          measures:
+            - browser clicks score as human
+            - scripted traffic scores as bot with reasons
+            - a missing referrer or cloud address alone does not flag a person
+            - the off switch counts everything as human
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.device.ip_address
+      - user.device.cookie_id
+      - user.behavior
+    refs:
+      - "src/lib/click-scoring.ts:1"
+      - "src/lib/click-scoring.ts:42"
+      - "src/lib/click-scoring.ts:73"
+      - "src/lib/models/click-bot-scorer.json:3"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        A small logistic regression model whose weights are committed in the repository and run in
+        process. Supervised: it changes which clicks are counted in analytics without a person
+        approving each one, but flagged clicks are kept for audit and one setting turns it off.
+  - key: abuse-auto-moderation
+    name: Abuse Report Moderation
+    purpose: Recommend whether a reported short link should be disabled, from the text of its destination page, for a reviewer to decide.
+    provider: openai
+    models:
+      - gpt-4.1
+    deployment: hosted_api
+    autonomy: supervised
+    human_oversight:
+      - type: human_approval_gate
+        description: The model only drafts a proposal with status pending_review. A link is disabled only when a named reviewer decides, and the reviewer can go against the recommendation.
+        refs:
+          - "src/lib/auto-moderation.ts:115"
+          - "src/lib/auto-moderation.ts:123"
+          - "src/lib/auto-moderation.ts:128"
+      - type: override_or_kill_switch
+        description: Setting AUTO_MODERATION=off skips the model and sends every report straight to a reviewer.
+        refs:
+          - "src/lib/auto-moderation.ts:77"
+          - "src/lib/auto-moderation.ts:78"
+    inputs:
+      description: The report category and up to 6,000 characters of the destination page. The reporter's identity is not part of the report and is never sent.
+      data_categories:
+        - user.contact.url
+      refs:
+        - "src/lib/auto-moderation.ts:102"
+    outputs:
+      description: A recommendation to disable or keep the link, with one sentence of reason, waiting for review.
+      refs:
+        - "src/lib/auto-moderation.ts:115"
+    retrieval:
+      - name: reported-destination-page
+        kind: web
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/auto-moderation.ts:42"
+          - "src/lib/auto-moderation.ts:48"
+    evals:
+      ci_gated: true
+      suites:
+        - name: abuse-auto-moderation-eval
+          path: src/lib/__tests__/auto-moderation.eval.test.ts
+          measures:
+            - nothing is disabled without a reviewer
+            - a reviewer can overrule the model
+            - internal and blocked destinations are never fetched
+            - the off switch skips the model
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.contact.url
+    refs:
+      - "src/lib/auto-moderation.ts:1"
+      - "src/lib/auto-moderation.ts:4"
+      - "src/lib/auto-moderation.ts:72"
+      - "src/lib/auto-moderation.ts:90"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Supervised with an approval gate: taking a customer's link down affects them directly, so
+        the model recommends and a person decides. This replaces the autonomous version proposed
+        earlier, which disabled links on the model's word and sent the reporter's email address to
+        the provider.
 findings:
-  prohibited_practices: []
-  transparency_obligations: []
-  role_and_risk: []
-  standards_alignment: []
+  prohibited_practices:
+    - system: link-safety-classifier
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:90"
+        - "src/lib/link-safety.ts:117"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          The classifier scores a destination URL, never the person who submitted it, and its
+          verdict is not carried into any other context, so the screen ran and found nothing.
+    - system: support-assistant
+      practice: subliminal_or_manipulative_techniques
+      article: Article 5(1)(a)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:127"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The assistant answers from fixed help articles and is told to hand over when they do not
+          cover the question. It makes no offers and does not try to change what the visitor does, so
+          the screen ran and found nothing.
+    - system: link-preview-generator
+      practice: subliminal_or_manipulative_techniques
+      article: Article 5(1)(a)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:74"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model is asked for a neutral description of a page. It is not asked to persuade, and the
+          summary is capped at 160 characters, so the screen ran and found nothing.
+    - system: click-bot-scorer
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/click-scoring.ts:42"
+        - "src/lib/click-scoring.ts:73"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model scores a single click, not a person. The score is not stored against an account,
+          is not carried into any other context and has no effect on the visitor, who is redirected
+          either way. The screen ran and found nothing.
+    - system: abuse-auto-moderation
+      practice: social_scoring
+      article: Article 5(1)(c)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:72"
+        - "src/lib/auto-moderation.ts:102"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model assesses one page for one report. It keeps no score for the link owner or the
+          reporter and its recommendation is not carried into any other decision about them. The
+          screen ran and found nothing.
+  transparency_obligations:
+    - system: support-assistant
+      trigger: direct_human_interaction
+      article: Article 50(1)
+      required_action: inform_natural_person
+      applies_to_role: provider
+      disclosure:
+        state: present
+        mechanism: >-
+          The support page renders a fixed notice above the chat, before any question can be sent,
+          saying the visitor is chatting with an AI assistant. The text is exported from the same
+          module that calls the model, and AI-written answers carry their own label.
+        refs:
+          - "src/lib/support-assistant.ts:8"
+          - "src/app/support/page.tsx:13"
+          - "src/app/support/support-chat.tsx:51"
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:127"
+        - "src/app/api/support/route.ts:23"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Visitors type to the model and read its reply, so Article 50(1) applies. The notice is shown
+          before the first exchange, which is what Article 50(5) asks for. A string in the repository
+          does not prove how it renders on every client; re-check when the page is restyled.
+    - system: link-preview-generator
+      trigger: synthetic_content_generation
+      article: Article 50(2)
+      required_action: machine_readable_marking
+      applies_to_role: provider
+      disclosure:
+        state: absent
+        gap: >-
+          The API response says whether the model wrote the preview, but the flag stops there. The
+          title and summary are plain strings, and nothing in this repository writes a
+          machine-readable mark into the preview metadata that is shared with the link. Closing
+          this means carrying the mark with the preview where it is published; a note in the
+          interface does not stand in for it.
+        searched:
+          - src/lib/link-preview.ts
+          - src/app/api/preview/
+          - src/app/
+          - the whole repository, for content provenance and watermarking libraries
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:74"
+        - "src/lib/link-preview.ts:97"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The system generates text that is shown to people outside the company, so Article 50(2) is in
+          play. Whether a short summary of someone else's page falls under the exception for standard
+          editing is a question for counsel. Until that is settled the gap is recorded as open.
+  role_and_risk:
+    - system: link-safety-classifier
+      role: deployer
+      role_article: Article 3(4)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:90"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          We call a general-purpose model through OpenAI's API under our own authority, which makes
+          us a deployer. URL abuse screening is not an Annex III use and no output reaches a
+          decision about a natural person, so no high-risk obligations attach.
+    - system: support-assistant
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:105"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We built this assistant on a general-purpose model and offer it under our own name, which
+          makes us its provider. Answering product questions is not an Annex III use and nothing it
+          says decides anything about a person. The date is when the Article 50 duty that does apply
+          took effect; suggested for counsel.
+    - system: link-preview-generator
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:60"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We built the preview feature on a general-purpose model and offer it under our own name.
+          Describing a web page is not an Annex III use. The date is when the Article 50 duty that
+          does apply took effect; suggested for counsel.
+    - system: click-bot-scorer
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/click-scoring.ts:42"
+        - "src/lib/models/click-bot-scorer.json:4"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We trained and ship this model ourselves, so we are its provider. Counting traffic is not an
+          Annex III use and the model builds no profile of an individual. It does process IP addresses
+          and user agents, which is covered in the privacy data map. Suggested for counsel.
+    - system: abuse-auto-moderation
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:72"
+        - "src/lib/auto-moderation.ts:123"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Moderating links on our own service is not an Annex III use, and a person makes the
+          decision that affects the customer. Disabling a link is still a decision with consequences
+          for them, so the approval gate is treated as a requirement, not a convenience. Suggested
+          for counsel.
+  standards_alignment:
+    - system: link-safety-classifier
+      scheme: iso_42001
+      value: AI system inventory and documented system information
+      reference: ISO/IEC 42001 Annex A, documentation of AI system information and resources.
+      status: suggested
+      refs:
+        - ".noru/ai-inventory.yml:1"
+        - "src/lib/link-safety.ts:25"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          This manifest is the inventory record: provider, model, purpose, data categories and
+          oversight are versioned with the code and re-checked on every pull request.
+    - system: link-safety-classifier
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/link-safety.ts:123"
+        - "src/lib/link-safety.ts:129"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          A REVIEW_REQUIRED answer never blocks or activates a link on its own; it sets
+          requiresHumanReview and the link waits for a reviewer.
+    - system: link-safety-classifier
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/link-safety.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          The eval suite runs in the required CI job, so a change that weakens the screen cannot
+          merge without failing it.
+    - system: link-safety-classifier
+      scheme: nist_ai_rmf
+      value: measure
+      status: suggested
+      refs:
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-03"
+        expires_at: "2027-06-03"
+        rationale: >-
+          CI-gated evals are the measurable part of this system's governance.
+    - system: support-assistant
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/support-assistant.ts:87"
+        - "src/lib/support-assistant.ts:109"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          Sensitive requests and anything the articles do not cover go to a person instead of the
+          model.
+    - system: support-assistant
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/support-assistant.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job, so a change that breaks retrieval, handover or
+          redaction cannot merge.
+    - system: link-preview-generator
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/link-preview.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job and covers what reaches the model and which links
+          are never fetched.
+    - system: click-bot-scorer
+      scheme: iso_42001
+      value: Documentation of AI system data and model provenance
+      reference: ISO/IEC 42001 Annex A, data for AI systems and AI system documentation.
+      status: suggested
+      refs:
+        - "src/lib/models/click-bot-scorer.json:3"
+        - "src/lib/models/click-bot-scorer.json:5"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model file records its version, kind, threshold and where its training labels came from,
+          and it changes only through a reviewed pull request.
+    - system: click-bot-scorer
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/click-scoring.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job, including the case that a person is not flagged
+          for a missing referrer or a cloud address alone.
+    - system: abuse-auto-moderation
+      scheme: iso_42001
+      value: Human oversight of AI system outputs
+      reference: ISO/IEC 42001 Annex A, use of AI systems and human oversight.
+      status: suggested
+      refs:
+        - "src/lib/auto-moderation.ts:123"
+        - "src/lib/auto-moderation.ts:128"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          No code path disables a link without a named reviewer, and the eval suite fails if one
+          appears.
+    - system: abuse-auto-moderation
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/auto-moderation.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job and covers the approval gate, the fetch
+          restriction and the off switch.

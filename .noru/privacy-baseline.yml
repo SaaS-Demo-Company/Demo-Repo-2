@@ -16,6 +16,7 @@ data_categories:
     - user.authorization
     - user.device
     - user.behavior
+    - user.content.private
     - system.operations
   deny:
     - user.health_and_medical

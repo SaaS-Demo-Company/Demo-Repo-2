@@ -2,29 +2,30 @@ version: 0.17.0
 piece: privacy-datamap
 source:
   slug: SaaS-Demo-Company/Demo-Repo-2
-  commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
-  branch: main
+  commit_sha: f0e8d2bdf2b38fb2c4f95ac48eff73a1bc015c9b
+  branch: feat/link-expiry-and-analytics
   generated_by: privacy-datamap@0.17.0
-  derived_digest: 9f8bb454cce745530a05cfb187b95bea5feeacded4361c20bd15782906a82f03
+  derived_digest: 67929b03ab074f9d829a143d4b110f200ae245f7857263176a6a4b071ed0ba60
 dataset:
   - fides_key: src_db
     name: URL Shortener PostgreSQL Schema (src/db/schema.ts)
-    description: Drizzle ORM PostgreSQL schema storing user accounts, shortened links, and click analytics.
+    description: Drizzle ORM PostgreSQL schema storing user accounts, shortened links with optional expiration, and click analytics.
     collections:
       - name: click_events
         refs:
-          - "src/db/schema.ts:31"
-        structure_digest: 8a051afa8ba335b402bba475e83fed7a84f39cc6eda8541ace61c5d59f763e91
+          - "src/db/schema.ts:32"
+        structure_digest: 2069329dc020154293bbebb21ef728976c0a513e88d2292308fca98070d83ae0
         interpretation:
           owner: bip.thelin@gmail.com
           decided_at: "2026-12-02"
           expires_at: "2027-06-02"
           rationale: >-
-            Reviewed click_events columns against application handlers: ip_address and user_agent
-            capture visitor device metadata for abuse rate-limiting and aggregate click analytics;
-            id, short_link_id, and clicked_at are operational foreign/surrogate keys and timestamps.
+            Reviewed click_events columns including referrer_domain: ip_address and user_agent
+            capture visitor device metadata, referrer_domain records the originating domain for
+            aggregate traffic analytics (user.behavior), and id/short_link_id/clicked_at are
+            operational keys and timestamps.
           refs:
-            - "src/db/schema.ts:31"
+            - "src/db/schema.ts:32"
         non_personal_fields:
           - clicked_at
           - id
@@ -34,28 +35,34 @@ dataset:
             data_categories:
               - user.device.ip_address
             refs:
-              - "src/db/schema.ts:36"
+              - "src/db/schema.ts:37"
+          - name: referrer_domain
+            data_categories:
+              - user.behavior
+            refs:
+              - "src/db/schema.ts:39"
           - name: user_agent
             data_categories:
               - user.device.cookie_id
             refs:
-              - "src/db/schema.ts:37"
+              - "src/db/schema.ts:38"
       - name: short_links
         refs:
           - "src/db/schema.ts:20"
-        structure_digest: 73c87ab8fc7184f7e4243809d6fec4baf434af1409a696cc2a1d0dd6eb68d7b7
+        structure_digest: 3a3d7d1d73aae975ff5ec5818eb5fd8110bc8847922425561d10fd3ef6e5b7cd
         interpretation:
           owner: bip.thelin@gmail.com
           decided_at: "2026-12-02"
           expires_at: "2027-06-02"
           rationale: >-
             short_links holds user-submitted destination URLs (long_url) linked to an optional
-            account owner; id, short_code, owner_user_id, safety_reviewed, and created_at are
-            non-personal operational identifiers and status flags.
+            account owner; id, short_code, owner_user_id, safety_reviewed, expires_at, and
+            created_at are non-personal operational identifiers, TTLs, and status flags.
           refs:
             - "src/db/schema.ts:20"
         non_personal_fields:
           - created_at
+          - expires_at
           - id
           - owner_user_id
           - safety_reviewed
@@ -101,7 +108,7 @@ dataset:
 system:
   - fides_key: repository
     name: URL Shortener Web Application
-    description: Next.js URL shortener providing link creation, redirection, AI safety screening, and abuse rate-limiting.
+    description: Next.js URL shortener providing link creation, optional expiration, redirection, AI safety screening, an AI support assistant, AI-written link previews, bot traffic scoring, AI-assisted abuse moderation, and abuse rate-limiting.
     system_type: Application
     dataset_references:
       - src_db
@@ -135,23 +142,104 @@ system:
         data_categories:
           - user.device.ip_address
           - user.device.cookie_id
+          - user.behavior
         refs:
           - "Dockerfile:1"
-          - "src/db/schema.ts:31"
+          - "src/db/schema.ts:32"
         interpretation:
           owner: bip.thelin@gmail.com
           decided_at: "2026-12-02"
           expires_at: "2027-06-02"
           rationale: >-
-            Visitor IP address and user agent are recorded for rate-limiting, phishing abuse
-            detection, and aggregate click volume metrics.
+            Visitor IP address, user agent, and originating referrer domain are recorded for
+            rate-limiting, phishing abuse detection, and aggregate click volume metrics.
           refs:
             - "Dockerfile:1"
+      - name: Answer support questions with the AI assistant
+        data_use: essential.service.operations.support
+        data_subjects:
+          - customer
+          - anonymous_user
+        data_categories:
+          - user.content.private
+        refs:
+          - "src/lib/support-assistant.ts:127"
+          - "src/app/api/support/route.ts:23"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The visitor's question is sent to the model provider to draft an answer from the help
+            articles. Email addresses are removed first, the question is not stored or logged, and
+            requests about deletion, refunds or legal matters go to a person instead of the model.
+          refs:
+            - "src/lib/support-assistant.ts:82"
+      - name: Write link previews with AI
+        data_use: essential.service
+        data_subjects:
+          - customer
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/link-preview.ts:74"
+          - "src/app/api/preview/route.ts:15"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The destination URL a customer submits is fetched and the page's readable text is sent
+            to the model provider to draft a title and summary. The page belongs to a third party
+            and may itself contain personal data; no data processing agreement with the provider
+            is on file yet, which is recorded in the AI inventory.
+          refs:
+            - "src/lib/link-preview.ts:37"
+      - name: Separate bot traffic from human clicks
+        data_use: analytics.reporting
+        data_subjects:
+          - anonymous_user
+        data_categories:
+          - user.device.ip_address
+          - user.device.cookie_id
+          - user.behavior
+        refs:
+          - "src/lib/click-scoring.ts:25"
+          - "src/lib/click-scoring.ts:73"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            Click records already held for analytics are scored by a model that runs in process, to
+            keep crawler traffic out of the counts. No new data is collected, nothing is sent to a
+            provider, and the score is not stored against a person or used to block anyone.
+          refs:
+            - "src/lib/click-scoring.ts:42"
+      - name: Recommend action on reported links with AI
+        data_use: essential.service
+        data_subjects:
+          - customer
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/auto-moderation.ts:90"
+          - "src/lib/auto-moderation.ts:123"
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            The destination page of a reported link is sent to the model provider for a
+            recommendation that a reviewer then decides on. The reporter's identity is not part of
+            the report and is never sent, and nothing is stored by this code.
+          refs:
+            - "src/lib/auto-moderation.ts:102"
 evidence_dependencies:
   - id: schema-users-links-clicks
     path: src/db/schema.ts
     method: typescript_ast
     selector: ""
-    fingerprint: 540c93d59127f696f261cabfe8eb26a3846e3ab686e7f21e31fff4858911d7dd
+    fingerprint: ff5fdde3a397125840596f1a65ff2bc0e8fefab55bf06297ead0e19823be6b59
     targets:
       - "system:repository"
