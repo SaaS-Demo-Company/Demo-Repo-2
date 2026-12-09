@@ -72,13 +72,14 @@
     },
     {
       "id": "comp-openai-safety",
-      "name": "OpenAI API for link safety screening and link previews (gpt-4o-mini)",
+      "name": "OpenAI API for link safety, link previews and abuse moderation",
       "type": "external-service",
       "parent": { "trustZone": "tz-third-party" },
       "tags": ["signal:provider:openai"],
       "threats": [
         { "threat": "T-003", "state": "mitigated", "mitigations": [{ "mitigation": "M-003", "state": "implemented" }] },
-        { "threat": "T-006", "state": "mitigated", "mitigations": [{ "mitigation": "M-006", "state": "implemented" }] }
+        { "threat": "T-006", "state": "mitigated", "mitigations": [{ "mitigation": "M-006", "state": "implemented" }] },
+        { "threat": "T-009", "state": "mitigated", "mitigations": [{ "mitigation": "M-009", "state": "implemented" }] }
       ]
     },
     {
@@ -218,6 +219,16 @@
         "likelihood": 60,
         "impact": 80
       }
+    },
+    {
+      "id": "T-009",
+      "name": "Wrongful takedown of a customer's link by AI moderation",
+      "description": "The moderation model misjudges a legitimate page, or page text steers it, and a customer's link is disabled without cause.",
+      "categories": ["Denial of Service", "Tampering"],
+      "risk": {
+        "likelihood": 40,
+        "impact": 60
+      }
     }
   ],
   "mitigations": [
@@ -262,6 +273,12 @@
       "name": "Reviewed model file, audit list and off switch",
       "description": "The model weights are a file in the repository and change only through a code-owner reviewed pull request, flagged clicks are kept with their reasons for audit, and CLICK_BOT_SCORING=off disables scoring (src/lib/click-scoring.ts).",
       "riskReduction": 50
+    },
+    {
+      "id": "M-009",
+      "name": "Reviewer approval gate and off switch for moderation",
+      "description": "The model only drafts a proposal; a named reviewer decides and can overrule it, internal destinations are never fetched, the reporter's identity is not sent, and AUTO_MODERATION=off skips the model (src/lib/auto-moderation.ts).",
+      "riskReduction": 70
     }
   ]
 }

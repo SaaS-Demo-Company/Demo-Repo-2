@@ -18,17 +18,17 @@ version: 0.17.0
 piece: threat-model
 source:
   slug: SaaS-Demo-Company/Demo-Repo-2
-  commit_sha: cad0fa1661d586f3592d9f2e055951825421e4b8
-  branch: chore/import-legacy-export-stack
+  commit_sha: 860c47e9b88e18ad800ba6befbec3c3bbec902aa
+  branch: feat/governed-auto-moderation
   generated_by: threat-model@0.17.0
-  derived_digest: 11ac04d13fdb0a7ff806c85d23408762cf91cd00ac69e2f0650392dace9ccb8f
+  derived_digest: ac54cb6f269ea0d1f08b7ea16b5d68d3c124a5d87623f1add5e114282ad13d1c
 models:
   - file: security/url-shortener.otm.json
     otm_version: 0.2.0
     project:
       id: demo-repo-2-url-shortener
       name: Demo-Repo-2 URL Shortener
-    digest: "sha256:a2d419423c3136fff4f4e1d433c5693bdefe8f7514b98a62dfc931b6cacaef65"
+    digest: "sha256:ab8ddfd5d3df5cbc74fb7b1fa8797a843d7bcce13a3f7f4c18e75f7792f666e3"
 queue_snapshot:
   fetched_at: "2026-12-09T09:30:00Z"
   via:
@@ -138,7 +138,7 @@ risks:
     target:
       kind: component
       id: comp-openai-safety
-      name: "OpenAI API for link safety screening and link previews (gpt-4o-mini)"
+      name: "OpenAI API for link safety, link previews and abuse moderation"
     threat:
       id: T-003
       name: Prompt injection or evasion in AI link safety classifier
@@ -150,7 +150,7 @@ risks:
       - id: M-003
         name: Deterministic pre-screen and CI-gated safety eval suite
         state: implemented
-    title: "Prompt injection or evasion in AI link safety classifier (OpenAI API for link safety screening and link previews (gpt-4o-mini))"
+    title: "Prompt injection or evasion in AI link safety classifier (OpenAI API for link safety, link previews and abuse moderation)"
     category: security
     likelihood: unlikely
     impact: moderate
@@ -234,7 +234,7 @@ risks:
     target:
       kind: component
       id: comp-openai-safety
-      name: "OpenAI API for link safety screening and link previews (gpt-4o-mini)"
+      name: "OpenAI API for link safety, link previews and abuse moderation"
     threat:
       id: T-006
       name: Indirect prompt injection from the destination page
@@ -246,7 +246,7 @@ risks:
       - id: M-006
         name: "Page text treated as content, with capped output"
         state: implemented
-    title: "Indirect prompt injection from the destination page (OpenAI API for link safety screening and link previews (gpt-4o-mini))"
+    title: "Indirect prompt injection from the destination page (OpenAI API for link safety, link previews and abuse moderation)"
     category: security
     likelihood: possible
     impact: minor
@@ -322,4 +322,36 @@ risks:
       decided_at: 2026-12-09
       expires_at: 2027-03-09
       rationale: "Open. The legacy export host accepts SSH from any address and its database is not encrypted at rest. Both are reported by the infrastructure scan. The treatment is to decommission the legacy account; until then the exposure stands and is not accepted."
+  - key: t-009.bee5b3e36529
+    model: security/url-shortener.otm.json
+    target:
+      kind: component
+      id: comp-openai-safety
+      name: "OpenAI API for link safety, link previews and abuse moderation"
+    threat:
+      id: T-009
+      name: "Wrongful takedown of a customer's link by AI moderation"
+    otm:
+      state: mitigated
+      likelihood: 40
+      impact: 60
+    mitigations:
+      - id: M-009
+        name: Reviewer approval gate and off switch for moderation
+        state: implemented
+    title: "Wrongful takedown of a customer's link by AI moderation (OpenAI API for link safety, link previews and abuse moderation)"
+    category: security
+    likelihood: unlikely
+    impact: moderate
+    status: monitoring
+    controls: []
+    observed_on: 2026-12-09
+    refs:
+      - "security/url-shortener.otm.json#/components/3/threats/2"
+      - "security/url-shortener.otm.json#/threats/8"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: 2026-12-09
+      expires_at: 2027-03-09
+      rationale: "The moderation model only proposes an action; a reviewer approves it, the reporter's email address is not sent to the provider, and one setting turns the feature off. Monitored through the eval suite."
 undeclared: []

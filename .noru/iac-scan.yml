@@ -20,8 +20,8 @@ version: 0.17.0
 piece: iac-scan
 source:
   slug: SaaS-Demo-Company/Demo-Repo-2
-  commit_sha: cad0fa1661d586f3592d9f2e055951825421e4b8
-  branch: chore/import-legacy-export-stack
+  commit_sha: 860c47e9b88e18ad800ba6befbec3c3bbec902aa
+  branch: feat/governed-auto-moderation
   generated_by: iac-scan@0.17.0
   derived_digest: d8b24608cf982354e905268266461496cde4b815ceae3cc11820bfe5b00b56d3
 queue_snapshot:

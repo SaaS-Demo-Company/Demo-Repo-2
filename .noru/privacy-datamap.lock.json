@@ -1,5 +1,5 @@
 {
-  "accepted_manifest_sha256": "007a228e3b95c41350082b8313b6bd3ebfe0d4cc2c2ba97cc454442d22d989e1",
+  "accepted_manifest_sha256": "2fb2be24389628af1b7dee4040470d82cb7e1929b39b0c4e2516db44fbe8dde6",
   "classification_review": {
     "coverage_digest": "4e01065ea0c81c4fcce505ef50c96cc78b3193c49642b4be26380ce8c19475cb",
     "diagnostic_history": [],
@@ -7,7 +7,7 @@
     "gap_inventory_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "gap_resolutions": [],
     "inventory_digest": "5b9adfbaa03a1e4482e8df021596f661317af7f9f0459f183fb4b4b6fc9f1c15",
-    "manifest_semantics_digest": "a5444489941a6858c859801b884120c2f92d2e470ddc9feb6581d7850e9f603b",
+    "manifest_semantics_digest": "b6a31a44771210601ac711091d3b7ef62063d77ad50ecbe184ed5979451fc997",
     "migration_exclusions": {
       "paths": [],
       "roots": [
@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "740026299c97bdd8763ae94340dc183fb89c16b587292e39ca0feb0754fe9e7d",
+    "source_inventory_digest": "64644bc05cb46007098ed368f15222bb8665f6da43e5bf0142cdea9a241eeec2",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -174,7 +174,7 @@
       "method": "opaque"
     },
     "security/url-shortener.otm.json": {
-      "fingerprint": "b3525cfc6d00b2b838f220a8ef58e0e80a19d1b9afb48b50fb7e3ff6a3fce339",
+      "fingerprint": "fa80c9bc4dcc2c8d63441f4f60621a83f65508855256fa90417d24734df5aa63",
       "method": "json"
     },
     "src/app/api/preview/route.ts": {
@@ -232,6 +232,11 @@
       "method": "typescript_ast",
       "module_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
+    "src/lib/__tests__/auto-moderation.eval.test.ts": {
+      "coverage_gap": "for is outside the supported TypeScript grammar",
+      "fingerprint": "4d0e80e237a03a6486c739f6b4c8581dd4bae55e6567fb5ecba0b9d3826c4d3d",
+      "method": "opaque"
+    },
     "src/lib/__tests__/click-scoring.eval.test.ts": {
       "declarations": {
         "BROWSER": "e23aafd2fdf2362f418f16f9baa3a9269c1c4780d7f7cf86ca67ee66ec58fd0b",
@@ -274,6 +279,11 @@
     "src/lib/__tests__/support-assistant.eval.test.ts": {
       "coverage_gap": "expected TypeScript declaration name at line 13",
       "fingerprint": "cb9850f6f1f39eb3db58315d3b64d337eb1564ca3436ba1badc647d2156be9ab",
+      "method": "opaque"
+    },
+    "src/lib/auto-moderation.ts": {
+      "coverage_gap": "unsupported TypeScript token at line 39",
+      "fingerprint": "7a68cb430ee6e64469e7de58843fed62bd1c6111c2395b444c51e67e8b7fa19e",
       "method": "opaque"
     },
     "src/lib/click-scoring.ts": {
@@ -493,6 +503,18 @@
           "user.contact.email",
           "user.contact.url",
           "user.name"
+        ],
+        "purposes": [
+          "essential.service"
+        ],
+        "recipients": [],
+        "subjects": [
+          "customer"
+        ]
+      },
+      "repository/Recommend action on reported links with AI": {
+        "categories": [
+          "user.contact.url"
         ],
         "purposes": [
           "essential.service"
