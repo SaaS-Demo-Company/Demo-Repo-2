@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: 8c4cff6edf08d02a3997f67cab77d5b262d16e5971a0fcdf1551aa19c1ffcbf4
+  derived_digest: 484a264571ea8b8062f0709282f34683b4f7b9bb0b54c470b4186af61b54d0c7
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -26,24 +26,34 @@ providers:
           rationale: >-
             Verified against OpenAI enterprise API privacy documentation; only destination URLs
             (never user emails or IP addresses) are transmitted for safety classification.
+      - kind: dpa
+        value: Not signed. The link preview pilot started on the provider's standard API terms.
+        source:
+          type: unverified
+        interpretation:
+          owner: sara.nystrom@compliance-co.example
+          decided_at: "2026-12-09"
+          expires_at: "2027-06-09"
+          rationale: >-
+            No data processing agreement with the provider is on file, so this is recorded as unverified
+            rather than assumed. Link previews send third-party page text, which can contain personal
+            data, so the agreement is needed before the pilot is widened.
     refs:
       - "README.md:9"
       - "package.json:17"
       - "security/url-shortener.otm.json:60"
       - "security/url-shortener.otm.json:61"
-      - "security/url-shortener.otm.json:75"
-      - "security/url-shortener.otm.json:78"
       - "src/lib/link-safety.ts:1"
-      - "src/lib/link-safety.ts:31"
-      - "src/lib/link-safety.ts:87"
-      - "src/lib/link-safety.ts:88"
+      - "src/lib/link-safety.ts:99"
+      - "src/lib/link-preview.ts:1"
+      - "src/lib/link-preview.ts:74"
     interpretation:
       owner: johan.berg@compliance-co.example
       decided_at: "2026-12-02"
       expires_at: "2027-06-02"
       rationale: >-
-        OpenAI API is called exclusively from src/lib/link-safety.ts to screen destination URLs
-        for phishing and malware indicators after deterministic rule checks.
+        The OpenAI API is called from src/lib/link-safety.ts, to screen destination URLs, and from
+        src/lib/link-preview.ts, to write link previews from the text of the destination page.
   - key: anthropic
     vendor_name: Anthropic
     category: software_as_a_service
@@ -189,6 +199,63 @@ ai_systems:
         Assistive: the answer is advice to the visitor and changes nothing in their account. The model
         sees only help articles and the redacted question, and CI fails if retrieval, handover or
         redaction regress.
+  - key: link-preview-generator
+    name: Link Preview Generator
+    purpose: Write the title and summary shown when a short link is shared, from the text of the destination page.
+    provider: openai
+    models:
+      - gpt-4o-mini
+    deployment: hosted_api
+    autonomy: assistive
+    human_oversight:
+      - type: human_in_the_loop_editing
+        description: The preview is returned to the person creating the link as a draft. This code does not store or publish it.
+        refs:
+          - "src/app/api/preview/route.ts:15"
+    inputs:
+      description: Up to 4,000 characters of readable text from the destination page, with scripts, styles and markup removed. The page belongs to a third party and is not controlled by us.
+      data_categories:
+        - user.contact.url
+      refs:
+        - "src/lib/link-preview.ts:21"
+        - "src/lib/link-preview.ts:84"
+    outputs:
+      description: A title of at most 60 characters and a summary of at most 160, with a flag saying whether the model wrote them.
+      refs:
+        - "src/lib/link-preview.ts:97"
+    retrieval:
+      - name: destination-page
+        kind: web
+        data_categories:
+          - user.contact.url
+        refs:
+          - "src/lib/link-preview.ts:37"
+    evals:
+      ci_gated: true
+      suites:
+        - name: link-preview-eval
+          path: src/lib/__tests__/link-preview.eval.test.ts
+          measures:
+            - only readable text reaches the model
+            - page text is capped
+            - blocked links are never fetched
+      refs:
+        - ".github/workflows/ci.yml:26"
+    data_categories:
+      - user.contact.url
+    refs:
+      - "src/lib/link-preview.ts:1"
+      - "src/lib/link-preview.ts:4"
+      - "src/lib/link-preview.ts:74"
+      - "src/app/api/preview/route.ts:15"
+    interpretation:
+      owner: johan.berg@compliance-co.example
+      decided_at: "2026-12-09"
+      expires_at: "2027-06-09"
+      rationale: >-
+        Assistive: the model drafts text for the person creating the link. It fetches a page that an
+        outside party controls, so the page text is treated as content and never as instructions,
+        and links the safety screen blocks are not fetched.
 findings:
   prohibited_practices:
     - system: link-safety-classifier
@@ -221,6 +288,20 @@ findings:
           The assistant answers from fixed help articles and is told to hand over when they do not
           cover the question. It makes no offers and does not try to change what the visitor does, so
           the screen ran and found nothing.
+    - system: link-preview-generator
+      practice: subliminal_or_manipulative_techniques
+      article: Article 5(1)(a)
+      determination: no_indication
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:74"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The model is asked for a neutral description of a page. It is not asked to persuade, and the
+          summary is capped at 160 characters, so the screen ran and found nothing.
   transparency_obligations:
     - system: support-assistant
       trigger: direct_human_interaction
@@ -249,6 +330,36 @@ findings:
           Visitors type to the model and read its reply, so Article 50(1) applies. The notice is shown
           before the first exchange, which is what Article 50(5) asks for. A string in the repository
           does not prove how it renders on every client; re-check when the page is restyled.
+    - system: link-preview-generator
+      trigger: synthetic_content_generation
+      article: Article 50(2)
+      required_action: machine_readable_marking
+      applies_to_role: provider
+      disclosure:
+        state: absent
+        gap: >-
+          The API response says whether the model wrote the preview, but the flag stops there. The
+          title and summary are plain strings, and nothing in this repository writes a
+          machine-readable mark into the preview metadata that is shared with the link. Closing
+          this means carrying the mark with the preview where it is published; a note in the
+          interface does not stand in for it.
+        searched:
+          - src/lib/link-preview.ts
+          - src/app/api/preview/
+          - src/app/
+          - the whole repository, for content provenance and watermarking libraries
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:74"
+        - "src/lib/link-preview.ts:97"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The system generates text that is shown to people outside the company, so Article 50(2) is in
+          play. Whether a short summary of someone else's page falls under the exception for standard
+          editing is a question for counsel. Until that is settled the gap is recorded as open.
   role_and_risk:
     - system: link-safety-classifier
       role: deployer
@@ -287,6 +398,24 @@ findings:
           makes us its provider. Answering product questions is not an Annex III use and nothing it
           says decides anything about a person. The date is when the Article 50 duty that does apply
           took effect; suggested for counsel.
+    - system: link-preview-generator
+      role: provider
+      role_article: Article 3(3)
+      tier: not_high_risk
+      tier_article: Article 6
+      annex_iii_area: none
+      enforceable_from: "2026-08-02"
+      status: suggested
+      refs:
+        - "src/lib/link-preview.ts:60"
+      interpretation:
+        owner: sara.nystrom@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          We built the preview feature on a general-purpose model and offer it under our own name.
+          Describing a web page is not an Annex III use. The date is when the Article 50 duty that
+          does apply took effect; suggested for counsel.
   standards_alignment:
     - system: link-safety-classifier
       scheme: iso_42001
@@ -375,3 +504,18 @@ findings:
         rationale: >-
           The eval suite runs in the required CI job, so a change that breaks retrieval, handover or
           redaction cannot merge.
+    - system: link-preview-generator
+      scheme: iso_42001
+      value: Verification and validation of the AI system before release
+      reference: ISO/IEC 42001 Annex A, AI system life cycle verification and validation.
+      status: suggested
+      refs:
+        - "src/lib/__tests__/link-preview.eval.test.ts:1"
+        - ".github/workflows/ci.yml:26"
+      interpretation:
+        owner: johan.berg@compliance-co.example
+        decided_at: "2026-12-09"
+        expires_at: "2027-06-09"
+        rationale: >-
+          The eval suite runs in the required CI job and covers what reaches the model and which links
+          are never fetched.
