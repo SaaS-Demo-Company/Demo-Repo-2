@@ -5,7 +5,7 @@ source:
   commit_sha: 56d85b2db10e3f1b5b059ad3259965ce029ddc23
   branch: main
   generated_by: ai-inventory@0.17.0
-  derived_digest: a740d3a29b0a1dc86d29d73e22fd9297fede2fb39e4359372fc8b75e6194535c
+  derived_digest: abfd2b6e56644f87ab01378ede634e5dd699a76acf02e4e337233bcc0ec45026
 providers:
   - key: openai
     vendor_name: OpenAI
@@ -105,7 +105,7 @@ ai_systems:
     purpose: Screen user-submitted destination URLs for phishing and malware indicators and escalate flagged links to human review.
     provider: openai
     models:
-      - gpt-4o-mini
+      - gpt-4.1-mini
     deployment: hosted_api
     autonomy: assistive
     human_oversight:
