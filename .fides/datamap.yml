@@ -81,6 +81,6 @@ system:
           - user.device.ip_address
           - user.device.cookie_id
           - user.behavior
-        data_use: essential.fraud_detection
+        data_use: analytics.reporting
         data_subjects:
           - anonymous_user
