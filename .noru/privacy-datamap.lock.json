@@ -18,7 +18,7 @@
     "policy_digest": "ad18a6325253654c6c02971471ded3b510446f051d71154e985d22534c3cf868",
     "runtime_digest": "a5521828e4b4c8f9c31d14b216fc9d51d8a8c83a4fabef75c75b25e0db5e4b6a",
     "shape_observations": {},
-    "source_inventory_digest": "a194867fc877d2d3569fe6b7a287d35f02ce919b5b6ffd8e7f7de252f5c0b024",
+    "source_inventory_digest": "6047202522d1e3cad0ab549beb0804b3379fd278c603725a7ef0110767ef5623",
     "structural_digest": "9464944a4d301eef34192abd18cfee1072867ec8f411f8408b0f3fbcf914e570",
     "uncertainty_evidence": {},
     "uncertainty_fields": {},
@@ -106,7 +106,7 @@
       "method": "text"
     },
     ".github/workflows/noru-publish.yml": {
-      "fingerprint": "9c495c3be2d6f225acc13f89197f3077132e994b19ce560bf3fd318e37ef00d6",
+      "fingerprint": "7bb75f34ee39f1dd3c51c383eb492893202068da5c7b41a5d481ef230c9c1f08",
       "method": "text"
     },
     ".github/workflows/security-scans.yml": {
