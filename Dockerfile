@@ -1,10 +1,10 @@
 # Multi-stage hardened container build for Demo-Repo-2 (URL Shortener)
-FROM node:24.23.0-alpine AS deps
+FROM node:26.14.0-alpine AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN corepack enable && npm install --omit=dev --ignore-scripts
 
-FROM node:24.23.0-alpine AS builder
+FROM node:26.14.0-alpine AS builder
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN npm install --ignore-scripts
@@ -12,7 +12,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:24.23.0-alpine AS runner
+FROM node:26.14.0-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
