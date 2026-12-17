@@ -44,7 +44,7 @@ jobs:
           fi
       - name: Publish dev-agents inventory to Noru via OIDC
         if: steps.trust.outputs.configured == 'true'
-        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        uses: noru-tech/noru-ci-action@899cdc5f644f692fb66d4a6098d39cc9fb0e0dff # v0.17.1
         with:
           piece: dev-agents
           steps: all
@@ -52,7 +52,7 @@ jobs:
           summary: "true"
       - name: Publish threat model risks to Noru via OIDC
         if: steps.trust.outputs.configured == 'true'
-        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        uses: noru-tech/noru-ci-action@899cdc5f644f692fb66d4a6098d39cc9fb0e0dff # v0.17.1
         with:
           piece: threat-model
           steps: all
@@ -60,7 +60,7 @@ jobs:
           summary: "true"
       - name: Publish infrastructure findings to Noru via OIDC
         if: steps.trust.outputs.configured == 'true'
-        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        uses: noru-tech/noru-ci-action@899cdc5f644f692fb66d4a6098d39cc9fb0e0dff # v0.17.1
         with:
           piece: iac-scan
           steps: all
@@ -68,7 +68,7 @@ jobs:
           summary: "true"
       - name: Publish Semgrep findings to Noru via OIDC
         if: steps.trust.outputs.configured == 'true'
-        uses: noru-tech/noru-ci-action@7acd8927da403461a2ce4d45804e35bb7470deb1 # v0.17.0
+        uses: noru-tech/noru-ci-action@899cdc5f644f692fb66d4a6098d39cc9fb0e0dff # v0.17.1
         with:
           piece: findings-ingest
           steps: all
