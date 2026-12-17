@@ -20,6 +20,6 @@ jobs:
         shell: bash
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Run Noru GRC repository enforcement
-        uses: noru-tech/noru-grc-engineering/actions/enforce@2e22dfff542a15c11141e5d92c71bb59538b1927
+        uses: noru-tech/noru-grc-engineering/actions/enforce@bc98d9f368328d8fbc18b258dcac9076bb4857e1
         with:
           as-of: ${{ steps.clock.outputs.date }}
