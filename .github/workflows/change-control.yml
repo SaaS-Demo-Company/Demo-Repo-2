@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: noru-tech/agent-change-control@b2cc82b5c7d0e14cf2c016ca3010cae026862b0d # v0.8.0
+      - uses: noru-tech/agent-change-control@f68325c3b45904c04380433ba50364127f41a866 # v0.8.1
         with:
           policy: .agent-change-control/policy.yml
           fail-on: high
